@@ -2,7 +2,7 @@
 
 Canonical architecture document:
 
-- `docs/architecture.md`
+- [docs/architecture.md](https://github.com/kunkka19xx/look/blob/main/docs/architecture.md)
 
 ## High-level stack
 

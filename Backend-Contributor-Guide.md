@@ -2,7 +2,7 @@
 
 Detailed contributor guide:
 
-- `docs/backend-guide.md`
+- [docs/backend-guide.md](https://github.com/kunkka19xx/look/blob/main/docs/backend-guide.md)
 
 ## Edit map
 
