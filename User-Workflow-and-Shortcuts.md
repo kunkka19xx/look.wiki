@@ -43,3 +43,24 @@ Notes:
 - prefix: `c"`
 - `Enter` on clipboard row copies content back to clipboard
 - session-scoped in-memory history
+
+## Settings panel
+
+Open with `Cmd+Shift+,`. Contains three tabs:
+
+### Appearance
+- **Theme**: 7 built-in presets (Catppuccin, Tokyo Night, Rose Pine, Gruvbox, Dracula, Kanagawa, Custom)
+- **Tint Color**: accent color (RGB + opacity)
+- **Blur**: blur material and opacity
+- **Font**: name and size
+- **Font Color**: text color (RGB + opacity)
+- **Border**: thickness and color
+
+### Advanced
+- Background image (path, layout mode, opacity, blur)
+- Indexing settings (File Scan Depth: 1-12, File Scan Limit: 500-50000)
+- Privacy controls (translate_allow_network, backend log level)
+- Launch at login
+
+### Shortcuts
+- In-app keyboard shortcut documentation
