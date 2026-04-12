@@ -23,10 +23,53 @@ Format:
 - `file_scan_depth` (default: 4, range: 1-12)
 - `file_scan_limit` (default: 4000, range: 500-50000)
 - `file_exclude_paths`
+- `lazy_indexing_enabled` (default: true)
 - `skip_dir_names`
+- `alias_<keyword>` (search aliases for app + System Settings intent expansion)
 - `translate_allow_network`
 - `backend_log_level`
 - `launch_at_login`
+
+## Lazy indexing
+
+`lazy_indexing_enabled` controls when background reindex runs after launcher open:
+
+- `true` (recommended): reindex only when file/app create-remove-rename events have marked index as dirty
+- `false`: reindex every time launcher is opened (higher freshness, more background work)
+
+Notes:
+
+- config reload shortcut (`Cmd+Shift+;`) also reloads runtime settings
+- if results feel stale, keep `lazy_indexing_enabled=true` and use `Cmd+Shift+;` to force refresh path setup
+
+## Search aliases
+
+Use `alias_<keyword>=Term1|Term2|Term3` to map one query keyword to related app names.
+
+Example:
+
+- `alias_note=Notion|Obsidian|Notes|Apple Notes|Bear|Logseq`
+
+Behavior:
+
+- aliases apply to app + System Settings search
+- aliases do not create synthetic results (only boost indexed candidates)
+- if an aliased app is not installed, no error is shown and no result is added
+- keep each alias list short (around 5-10 targets) to avoid noisy ranking
+
+Default alias presets (fresh config files):
+
+- `alias_note=Notion|Obsidian|Notes|Apple Notes|Bear|Logseq`
+- `alias_code=Visual Studio Code|VSCode|Cursor|Windsurf|IntelliJ IDEA|PyCharm|WebStorm|Neovim|Xcode|Zed`
+- `alias_term=Terminal|iTerm|iTerm2|Ghostty|WezTerm|Alacritty|Kitty|Warp`
+- `alias_chat=Slack|Discord|Telegram|Messages`
+- `alias_music=Spotify|Apple Music|Music`
+- `alias_brow=Safari|Arc|Google Chrome|Chrome|Firefox|Brave`
+
+Preset updates:
+
+- presets are written automatically only when `~/.look.config` is created for the first time
+- app updates do not rewrite existing config files, so existing users can add new `alias_*` keys manually
 
 ## UI keys
 

@@ -7,6 +7,11 @@
 3. Use `Tab`/`Shift+Tab` or arrow keys to navigate.
 4. Press `Enter` to open.
 
+Alias tip:
+
+- define query aliases in `~/.look.config` with `alias_<keyword>=Term1|Term2|...` (for example `alias_note`, `alias_code`)
+- aliases expand app + System Settings intent without adding synthetic results
+
 ## Important shortcuts
 
 - `Enter`: open selected result / execute command
