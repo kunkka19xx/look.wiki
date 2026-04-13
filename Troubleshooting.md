@@ -17,8 +17,9 @@
 
 ## macOS blocks first launch
 
-- right-click app -> `Open` -> confirm
-- or `Privacy & Security` -> `Open Anyway`
+- current releases are signed + notarized; first launch should open normally
+- if you still hit this, confirm you installed a recent release artifact (not an older unsigned build)
+- fallback (legacy/old build): right-click app -> `Open` -> confirm, or use `Privacy & Security` -> `Open Anyway`
 
 ## Need to inspect local DB
 

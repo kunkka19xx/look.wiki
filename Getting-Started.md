@@ -17,10 +17,7 @@ If `Cmd+Space` is still opening Spotlight, rebind or disable Spotlight shortcut:
 
 ## First launch notes
 
-If app is unsigned/not notarized, macOS may block first run:
-
-- right-click `Look.app` -> `Open` -> confirm, or
-- `System Settings` -> `Privacy & Security` -> `Open Anyway`
+Release builds are Developer ID signed + notarized, so normal first launch should open without Gatekeeper bypass.
 
 ## Basic usage
 
