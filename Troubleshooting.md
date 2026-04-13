@@ -13,7 +13,6 @@
 
 ## Translation returns warnings/no result
 
-- check `translate_allow_network=true` if network translation is expected
 - confirm connectivity
 
 ## macOS blocks first launch

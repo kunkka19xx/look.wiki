@@ -27,7 +27,6 @@ Format:
 - `lazy_indexing_enabled` (default: true)
 - `skip_dir_names`
 - `alias_<keyword>` (search aliases for app + System Settings intent expansion)
-- `translate_allow_network`
 - `backend_log_level`
 - `launch_at_login`
 
@@ -100,7 +99,6 @@ Fresh config reset behavior:
 ### Settings
 - `settings_blur_multiplier` - settings panel blur intensity (0-1)
 
-## Translation privacy
+## Translation
 
-- `translate_allow_network=false` blocks network translation requests
-- env override supported: `LOOK_TRANSLATE_ALLOW_NETWORK=true`
+- translation mode (`t"`/`tw"`) uses network requests

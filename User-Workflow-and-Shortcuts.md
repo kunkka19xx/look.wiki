@@ -25,7 +25,6 @@ Alias tip:
 - `Cmd+C`: copy selected file/folder
 - `Cmd+Shift+,`: open/close settings panel
 - `Cmd+Shift+;`: reload config
-- `Y`: confirm fresh-config popup action
 - `Cmd+-`, `Cmd+=`, `Cmd+0`: temporary zoom controls
 
 ## Command mode
@@ -65,7 +64,7 @@ Open with `Cmd+Shift+,`. Contains three tabs:
 ### Advanced
 - Background image (path, layout mode, opacity, blur)
 - Indexing settings (File Scan Depth: 1-12, File Scan Limit: 500-50000)
-- Privacy controls (translate_allow_network, backend log level)
+- Backend log level
 - Launch at login
 - Config reset: `Create Fresh Config` button with confirmation popup
 
