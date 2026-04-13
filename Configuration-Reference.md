@@ -5,6 +5,7 @@ Runtime config file:
 - default: `~/.look.config`
 - override: `LOOK_CONFIG_PATH=/path/to/config`
 - reload in app: `Cmd+Shift+;`
+- reset in app: `Settings -> Advanced -> Create Fresh Config` (confirmation popup)
 
 Format:
 
@@ -70,6 +71,12 @@ Preset updates:
 
 - presets are written automatically only when `~/.look.config` is created for the first time
 - app updates do not rewrite existing config files, so existing users can add new `alias_*` keys manually
+
+Fresh config reset behavior:
+
+- `Create Fresh Config` replaces the current config file with the latest default template
+- reset uses active config path (`LOOK_CONFIG_PATH` when set, otherwise `~/.look.config`)
+- reset replaces custom values in that file (use manual edit + `Cmd+Shift+;` for partial changes)
 
 ## UI keys
 

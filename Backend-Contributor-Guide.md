@@ -23,6 +23,13 @@ cargo test --manifest-path bridge/ffi/Cargo.toml
 make app-run
 ```
 
+## CI and release workflows
+
+- CI: `.github/workflows/ci.yml`
+- macOS release entrypoint: `.github/workflows/release-macos.yml`
+- macOS reusable pipeline: `.github/workflows/reusable-release-macos.yml`
+- release strict mode: include `strict` in manual version/tag text (for example `1.2.3-strict` or `v1.2.3-strict`)
+
 ## Rules of thumb
 
 - keep tunables centralized in config
