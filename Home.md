@@ -11,6 +11,7 @@ Welcome to the `look` project wiki.
 
 ## Quick links
 
+- 📘 [Docs site](https://noah-code.com/docs/look) — hosted, searchable docs
 - [Getting Started](Getting-Started)
 - [User Workflow and Shortcuts](User-Workflow-and-Shortcuts)
 - [Configuration Reference](Configuration-Reference)
