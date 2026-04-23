@@ -7,66 +7,83 @@
 3. Use `Tab`/`Shift+Tab` or arrow keys to navigate.
 4. Press `Enter` to open.
 
-Alias tip:
+## What you can do
 
-- define query aliases in `~/.look.config` with `alias_<keyword>=Term1|Term2|...` (for example `alias_note`, `alias_code`)
-- aliases expand app + System Settings intent without adding synthetic results
+- **Find and open anything** — apps, files, folders indexed locally. Type, `Enter`, done.
+- **Calc inline** — type `2^10`, `4!`, `200*15%`, `sqrt(2)`, `2*pi`, `10%3`. Constants `pi`/`e`, functions `sqrt`/`abs`/`round`/`floor`/`ceil`.
+- **Kill a process by port** — `Cmd+/` then `kill :3000` (or `port 3000`). Confirms before killing.
+- **Search clipboard history** — `c"meeting` finds the snippet you copied an hour ago.
+- **Translate or look up a word** — `t"hello` for quick translation (EN/VI/JA), `tw"word` for a definition panel.
+- **Regex, path, and kind-scoped search** — `r"^Visual.*`, `git/project/readme`, `a"safari`, `f"note`, `d"documents`.
 
-## Important shortcuts
+## Essential shortcuts
 
-- `Enter`: open selected result / execute command
+| Key | Action |
+|---|---|
+| `Cmd+Space` | Toggle launcher |
+| `Enter` | Open / run |
+| `Cmd+Enter` | Web search |
+| `Cmd+F` | Reveal in Finder |
+| `Cmd+C` | Copy selected file/folder |
+| `Cmd+/` | Command mode (`calc`, `shell`, `kill`, `sys`) |
+| `Cmd+Shift+,` | Open/close settings |
+| `Cmd+Shift+;` | Reload config |
+| `Escape` | Back / hide (context-aware) |
+| `Shift+Escape` | Hide launcher |
+
+## Navigation keys
+
 - `Tab` / `Shift+Tab`: next/previous result or command
-- `Up` / `Down`: selection movement
-- `Cmd+/`: enter command mode
-- `Escape`: back/close (context aware)
-- `Shift+Escape`: hide launcher
-- `Cmd+Enter`: web search
-- `Cmd+F`: reveal in Finder
-- `Cmd+C`: copy selected file/folder
-- `Cmd+Shift+,`: open/close settings panel
-- `Cmd+Shift+;`: reload config
-- `Cmd+-`, `Cmd+=`, `Cmd+0`: temporary zoom controls
+- `Up` / `Down`: selection movement (and `kill` process navigation)
+- `Cmd+1` / `Cmd+2` / `Cmd+3` / `Cmd+4`: jump directly to a command (shell, calc, kill, sys)
+- `Cmd+-`, `Cmd+=`, `Cmd+0`: temporary UI zoom out/in/reset
 
-## Command mode
-
-Enter with `Cmd+/`.
+## Command mode (`Cmd+/`)
 
 Built-ins:
 
-- `calc`
-- `shell`
-- `kill`
-- `sys`
+- **`calc`** — expressions with `^`, `!`, `%`, constants, functions. Useful examples:
+  - `2^10` -> `1024`
+  - `4!` -> `24`
+  - `200*15%` -> `30` (percent shorthand)
+  - `10%3` -> `1` (modulo when used between operands)
+- **`shell`** — run a shell command; `sudo` in the input shows an orange warning cue
+- **`kill`** — force-kill a process, including port-based (`:3000`, `port 3000`), with explicit confirmation
+- **`sys`** — show system information
 
-Notes:
+## Clipboard mode (`c"`)
 
-- `shell` input containing `sudo` shows an orange warning cue
-- `kill` flow requires explicit confirmation
-
-## Clipboard mode
-
-- prefix: `c"`
-- `Enter` on clipboard row copies content back to clipboard
+- prefix: `c"<word>`
+- `Enter` on a clipboard row copies that content back to the pasteboard
 - session-scoped in-memory history
+
+## Aliases
+
+Define query aliases in `~/.look.config` with `alias_<keyword>=Term1|Term2|...` (for example `alias_note`, `alias_code`). Aliases boost existing indexed app and System Settings entries — they do not create synthetic results.
+
+Defaults ship in fresh configs (`alias_note`, `alias_code`, `alias_term`, `alias_chat`, `alias_music`, `alias_brow`). See [Configuration Reference](Configuration-Reference) for the full list.
 
 ## Settings panel
 
-Open with `Cmd+Shift+,`. Contains three tabs:
+Open with `Cmd+Shift+,`.
 
 ### Appearance
+
 - **Theme**: 7 built-in presets (Catppuccin, Tokyo Night, Rose Pine, Gruvbox, Dracula, Kanagawa, Custom)
-- **Tint Color**: accent color (RGB + opacity)
-- **Blur**: blur material and opacity
+- **Tint Color**: accent (RGB + opacity)
+- **Blur**: material and opacity
 - **Font**: name and size
-- **Font Color**: text color (RGB + opacity)
+- **Font Color**: RGB + opacity
 - **Border**: thickness and color
 
 ### Advanced
+
 - Background image (path, layout mode, opacity, blur)
 - Indexing settings (File Scan Depth: 1-12, File Scan Limit: 500-50000)
 - Backend log level
 - Launch at login
-- Config reset: `Create Fresh Config` button with confirmation popup
+- `Create Fresh Config` with confirmation popup
 
 ### Shortcuts
+
 - In-app keyboard shortcut documentation

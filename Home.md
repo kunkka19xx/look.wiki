@@ -23,6 +23,7 @@ Welcome to the `look` project wiki.
 
 - local-first indexing and ranking,
 - Swift UI shell + Rust engine via FFI,
-- bounded query-time scoring for stable latency,
+- bounded query-time scoring for stable latency (typical search under 1 ms on a 2000-item index),
 - usage-aware ranking feedback loop,
-- customizable themes and query aliases via `~/.look.config`.
+- customizable themes and query aliases via `~/.look.config`,
+- no Accessibility, Full Disk Access, or Screen Recording permissions required.

@@ -11,13 +11,28 @@ brew tap kunkka19xx/tap
 brew install --cask look
 ```
 
-If `Cmd+Space` is still opening Spotlight, rebind or disable Spotlight shortcut:
+Other install options (curl installer, pinned version): see the [README install section](https://github.com/kunkka19xx/look/blob/main/README.md#installation-details).
+
+## Bind Cmd+Space
+
+If `Cmd+Space` is still opening Spotlight, disable or rebind Spotlight's shortcut:
 
 - `System Settings` -> `Keyboard` -> `Keyboard Shortcuts...` -> `Spotlight`
 
-## First launch notes
+## First launch
 
-Release builds are Developer ID signed + notarized, so normal first launch should open without Gatekeeper bypass.
+Release builds are Developer ID signed and notarized — first launch should open without Gatekeeper bypass. On first launch, Look will index your apps, files, and folders in the background; results appear as indexing completes.
+
+## Permissions
+
+Look is designed to need as few macOS permissions as possible:
+
+- **No Accessibility permission** required
+- **No Full Disk Access** required — Look indexes standard user directories (`~`, `/Applications`, `~/Documents`, `~/Downloads`). Add extras via `file_scan_extra_roots` in `~/.look.config`.
+- **No Screen Recording** required
+- **Network access** is used only for explicit actions: `t"` translation, `tw"` dictionary lookup, and `Cmd+Enter` web search
+
+If macOS prompts for a permission during an action you did not trigger, that is a bug — please file an issue.
 
 ## Basic usage
 
@@ -25,6 +40,7 @@ Release builds are Developer ID signed + notarized, so normal first launch shoul
 - type query and press `Enter` to open selection
 - `Cmd+F` reveal selected item in Finder
 - `Cmd+Enter` web search current query
+- `Cmd+/` enter command mode (calc, shell, kill, sys)
 
 ## Query prefixes
 
@@ -35,3 +51,21 @@ Release builds are Developer ID signed + notarized, so normal first launch shoul
 - `c"term` clipboard history mode
 - `t"text` translate panel
 - `tw"text` dictionary lookup panel
+
+Path-like queries (for example `git/project/readme`) are also supported and bias path matches.
+
+## Uninstall
+
+Homebrew:
+
+```bash
+brew uninstall --cask look
+brew untap kunkka19xx/tap   # optional
+```
+
+Remove local state (optional — config, index, and usage history):
+
+```bash
+rm -f "$HOME/.look.config"
+rm -rf "$HOME/Library/Application Support/look"
+```

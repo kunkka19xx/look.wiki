@@ -21,6 +21,7 @@ Format:
 - `app_exclude_paths`
 - `app_exclude_names`
 - `file_scan_roots`
+- `file_scan_extra_roots` (user-specific directories added on top of default roots)
 - `file_scan_depth` (default: 4, range: 1-12)
 - `file_scan_limit` (default: 4000, range: 500-50000)
 - `file_exclude_paths`
