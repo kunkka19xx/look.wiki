@@ -39,6 +39,8 @@ If macOS prompts for a permission during an action you did not trigger, that is 
 - open launcher with `Cmd+Space`
 - type query and press `Enter` to open selection
 - `Cmd+F` reveal selected item in Finder
+- `Cmd+C` copy the selected file/folder
+- `Cmd+P` toggle pick on selected file/folder (multi-select copy); `Cmd+Shift+P` clears the picked set
 - `Cmd+Enter` web search current query
 - `Cmd+/` enter command mode (calc, shell, kill, sys)
 

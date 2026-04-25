@@ -25,6 +25,8 @@
 | `Cmd+Enter` | Web search |
 | `Cmd+F` | Reveal in Finder |
 | `Cmd+C` | Copy selected file/folder |
+| `Cmd+P` | Toggle pick on selected file/folder (multi-select copy) |
+| `Cmd+Shift+P` | Clear all picked items |
 | `Cmd+/` | Command mode (`calc`, `shell`, `kill`, `sys`) |
 | `Cmd+Shift+,` | Open/close settings |
 | `Cmd+Shift+;` | Reload config |
@@ -51,11 +53,18 @@ Built-ins:
 - **`kill`** — force-kill a process, including port-based (`:3000`, `port 3000`), with explicit confirmation
 - **`sys`** — show system information
 
+## Multi-pick (`Cmd+P`)
+
+- `Cmd+P` on a focused file or folder adds it to the picked set; pressing again removes it. Each toggle rewrites the system pasteboard with all picked items, so you can paste them anywhere in Finder.
+- The right panel switches to a **Picked (N)** list while the set is non-empty: each row has an `X` to remove a single item, plus a **Clear all** button.
+- `Cmd+Shift+P` clears the entire set and the pasteboard.
+- File/folder copies (both `Cmd+C` and `Cmd+P`) are excluded from the in-memory clipboard history.
+
 ## Clipboard mode (`c"`)
 
 - prefix: `c"<word>`
 - `Enter` on a clipboard row copies that content back to the pasteboard
-- session-scoped in-memory history
+- session-scoped in-memory history (text only — file/folder copies are not recorded)
 
 ## Aliases
 
