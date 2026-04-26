@@ -28,6 +28,7 @@
 | `Cmd+P` | Toggle pick on selected file/folder (multi-select copy) |
 | `Cmd+Shift+P` | Clear all picked items |
 | `Cmd+/` | Command mode (`calc`, `shell`, `kill`, `sys`) |
+| `:cmd` (e.g. `:calc 2+2`, `:kill chrome`, `:sys`) | Jump to a command directly from the home screen |
 | `Cmd+Shift+,` | Open/close settings |
 | `Cmd+Shift+;` | Reload config |
 | `Escape` | Back / hide (context-aware) |
@@ -40,7 +41,16 @@
 - `Cmd+1` / `Cmd+2` / `Cmd+3` / `Cmd+4`: jump directly to a command (shell, calc, kill, sys)
 - `Cmd+-`, `Cmd+=`, `Cmd+0`: temporary UI zoom out/in/reset
 
-## Command mode (`Cmd+/`)
+## Command mode (`Cmd+/` or `:cmd` from home)
+
+Two ways in:
+
+- `Cmd+/` opens command mode at the default command (`calc`); use `Tab` or `Cmd+1`–`4` to switch.
+- From the home screen, type `:` followed by a known command id:
+  - `:calc 2+2` — the space after the command id is the trigger; you switch live with `2+2` already typed and can keep typing without pressing Enter.
+  - `:calc` then `Enter` — switch with empty input.
+  - The `:` shortcut only triggers when the word right after it is an exact known command id (`calc`, `shell`, `kill`, `sys`); anything else (`:foo`, `:Users/me/...`) stays in normal search.
+  - `:kill chrome` and `:shell ...` switch into command mode but never auto-execute — the existing kill confirmation and shell input gate still apply.
 
 Built-ins:
 

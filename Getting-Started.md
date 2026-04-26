@@ -43,6 +43,7 @@ If macOS prompts for a permission during an action you did not trigger, that is 
 - `Cmd+P` toggle pick on selected file/folder (multi-select copy); `Cmd+Shift+P` clears the picked set
 - `Cmd+Enter` web search current query
 - `Cmd+/` enter command mode (calc, shell, kill, sys)
+- `:cmd` from home jumps straight to a command (e.g. `:calc 2+2`, `:kill chrome`, `:sys`)
 
 ## Query prefixes
 
