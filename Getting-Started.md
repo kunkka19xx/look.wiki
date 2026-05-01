@@ -42,8 +42,9 @@ If macOS prompts for a permission during an action you did not trigger, that is 
 - `Cmd+C` copy the selected file/folder
 - `Cmd+P` toggle pick on selected file/folder (multi-select copy); `Cmd+Shift+P` clears the picked set
 - `Cmd+Enter` web search current query
-- `Cmd+/` enter command mode (calc, shell, kill, sys)
-- `:cmd` from home jumps straight to a command (e.g. `:calc 2+2`, `:kill chrome`, `:sys`)
+- `Cmd+/` enter command mode (calc, shell, kill, sys, pomo)
+- `:cmd` from home jumps straight to a command (e.g. `:calc 2+2`, `:kill chrome`, `:sys`, `:pomo`)
+- `pomo` is a focus timer with editable session list, three timer styles, optional shuffled music folder, menu-bar mini-timer, and an "ending soon" alert at 10s remaining
 
 ## Query prefixes
 

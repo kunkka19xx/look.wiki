@@ -27,8 +27,9 @@
 | `Cmd+C` | Copy selected file/folder |
 | `Cmd+P` | Toggle pick on selected file/folder (multi-select copy) |
 | `Cmd+Shift+P` | Clear all picked items |
-| `Cmd+/` | Command mode (`calc`, `shell`, `kill`, `sys`) |
-| `:cmd` (e.g. `:calc 2+2`, `:kill chrome`, `:sys`) | Jump to a command directly from the home screen |
+| `Cmd+/` | Command mode (`calc`, `shell`, `kill`, `sys`, `pomo`) |
+| `:cmd` (e.g. `:calc 2+2`, `:kill chrome`, `:sys`, `:pomo`) | Jump to a command directly from the home screen |
+| `Cmd+1` … `Cmd+5` | Switch directly to `shell` / `calc` / `kill` / `sys` / `pomo` |
 | `Cmd+Shift+,` | Open/close settings |
 | `Cmd+Shift+;` | Reload config |
 | `Escape` | Back / hide (context-aware) |
@@ -62,6 +63,11 @@ Built-ins:
 - **`shell`** — run a shell command; `sudo` in the input shows an orange warning cue
 - **`kill`** — force-kill a process, including port-based (`:3000`, `port 3000`), with explicit confirmation
 - **`sys`** — show system information
+- **`pomo`** — pomodoro focus timer. Editable session list (focus + break blocks, custom names + durations) auto-advances. Three timer styles (Modern Ring, Vintage Dial, Minimal Text — switchable via the gear). Optional shuffled background-music folder (top-level audio files: mp3/m4a/wav/aac/flac/ogg/aiff/alac). Menu-bar mini-timer stays visible when the launcher is hidden. After 5s of inactivity the panel fades to clock-only standby; any key/mouse input restores it. An "ending soon" alert (system notification + menu-bar popover + chime) fires 10s before each block completes.
+  - `Space` start/pause the active session
+  - `R` reset
+  - `P` toggle music play/pause
+  - Click the menu-bar timer icon → jump straight back into `/pomo`
 
 ## Multi-pick (`Cmd+P`)
 
