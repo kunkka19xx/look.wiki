@@ -2,7 +2,7 @@
 
 Welcome to the `look` project wiki.
 
-`look` is a keyboard-first macOS launcher focused on fast local actions with a lightweight Rust core.
+`look` is a keyboard-first, local-first launcher for macOS, Windows, and Linux — with a lightweight Rust core.
 
 ## Who this wiki is for
 
@@ -23,7 +23,7 @@ Welcome to the `look` project wiki.
 ## Core concepts
 
 - local-first indexing and ranking,
-- Swift UI shell + Rust engine via FFI,
+- SwiftUI shell (macOS) + Tauri v2 shell (Windows/Linux), both backed by Rust engine,
 - bounded query-time scoring for stable latency (typical search under 1 ms on a 2000-item index),
 - usage-aware ranking feedback loop,
 - customizable themes and query aliases via `~/.look.config`,
