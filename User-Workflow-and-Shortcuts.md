@@ -15,6 +15,7 @@
 - **Search clipboard history** — `c"meeting` finds the snippet you copied an hour ago.
 - **Translate or look up a word** — `t"hello` for quick translation (EN/VI/JA), `tw"word` for a definition panel.
 - **Regex, path, and kind-scoped search** — `r"^Visual.*`, `git/project/readme`, `a"safari`, `f"note`, `d"documents`.
+- **Switch running apps from the launcher** (macOS) — a floating icon strip beside the launcher; `Cmd`+the badge digit on each icon jumps to that app. Placement (`None` / `Top` / `Right` / `Bottom`) configurable in Settings → Appearance → Running Apps.
 
 ## Essential shortcuts
 
@@ -29,7 +30,8 @@
 | `Cmd+Shift+P` | Clear all picked items |
 | `Cmd+/` | Command mode (`calc`, `shell`, `kill`, `sys`, `pomo`) |
 | `:cmd` (e.g. `:calc 2+2`, `:kill chrome`, `:sys`, `:pomo`) | Jump to a command directly from the home screen |
-| `Cmd+1` … `Cmd+5` | Switch directly to `shell` / `calc` / `kill` / `sys` / `pomo` |
+| `Cmd+1` … `Cmd+5` | In command mode: switch directly to `shell` / `calc` / `kill` / `sys` / `pomo` |
+| `Cmd+1` … `Cmd+9` | On the home screen (macOS): activate the running-app icon whose badge shows that digit. See [Running apps switcher](#running-apps-switcher-macos) |
 | `Cmd+Shift+,` | Open/close settings |
 | `Cmd+Shift+;` | Reload config |
 | `Escape` | Back / hide (context-aware) |
@@ -69,6 +71,28 @@ Built-ins:
   - `P` toggle music play/pause
   - Click the menu-bar timer icon → jump straight back into `/pomo`
 
+## Running apps switcher (macOS)
+
+A floating strip of running-app icons sits outside the bordered launcher panel. Each icon has a corner number badge; press `Cmd`+the badge digit on the home screen to activate that app.
+
+- **Stable order** — icons sit in alphabetical order and don't shuffle when you switch apps. The `Cmd`+digit for "Discord" stays the same until you launch or quit something.
+- **Ergonomic badge keys** — easy-to-reach keys are assigned first. With N running apps the order we pull from is `1, 2, 3, 9, 8, 4, 7, 6, 5` (badges then sorted ascending for the visual strip):
+  | Running apps | Badges shown |
+  |---|---|
+  | 4 | `1, 2, 3, 9` |
+  | 5 | `1, 2, 3, 8, 9` (no `4`/`5`/`6`/`7`) |
+  | 6 | `1, 2, 3, 4, 8, 9` |
+  | 7 | `1, 2, 3, 4, 7, 8, 9` |
+  | 8 | `1, 2, 3, 4, 6, 7, 8, 9` |
+  | 9 | `1, 2, 3, 4, 5, 6, 7, 8, 9` |
+
+  So `Cmd+5`/`6`/`7` only do anything when you have 7+ apps open.
+- **Windowless apps** (Finder with no Finder windows, App Store, etc.) get a fresh window via a Dock-style "reopen" instead of an empty flash. Hidden apps (`Cmd+H`) are unhidden first.
+- **Placement** is configurable via Settings → Appearance → Running Apps: `None` / `Top` / `Right` (default) / `Bottom`. Setting `None` hides the strip and disables `Cmd`+digit switching.
+- **In command mode**, `Cmd+1`..`Cmd+5` keep their existing command-catalog semantics (calc / pomo / kill / shell / sys); the running-apps switcher only fires on the home screen.
+
+Persisted as `running_apps_placement=<value>` in `~/.look.config` — see [Configuration Reference](Configuration-Reference).
+
 ## Multi-pick (`Cmd+P`)
 
 - `Cmd+P` on a focused file or folder adds it to the picked set; pressing again removes it. Each toggle rewrites the system pasteboard with all picked items, so you can paste them anywhere in Finder.
@@ -95,6 +119,7 @@ Open with `Cmd+Shift+,`.
 ### Appearance
 
 - **Theme**: 7 built-in presets (Catppuccin, Tokyo Night, Rose Pine, Gruvbox, Dracula, Kanagawa, Custom)
+- **Running Apps** (macOS only): placement of the running-apps switcher strip — `None` / `Top` / `Right` / `Bottom`. See [Running apps switcher](#running-apps-switcher-macos).
 - **Tint Color**: accent (RGB + opacity)
 - **Blur**: material and opacity
 - **Font**: name and size
