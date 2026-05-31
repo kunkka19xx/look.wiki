@@ -15,7 +15,7 @@
 - **Search clipboard history** — `c"meeting` finds the snippet you copied an hour ago.
 - **Translate or look up a word** — `t"hello` for quick translation (EN/VI/JA), `tw"word` for a definition panel.
 - **Regex, path, and kind-scoped search** — `r"^Visual.*`, `git/project/readme`, `a"safari`, `f"note`, `d"documents`.
-- **Switch running apps from the launcher** (macOS) — a floating icon strip beside the launcher; `Cmd`+the badge digit on each icon jumps to that app. Placement (`None` / `Top` / `Right` / `Bottom`) configurable in Settings → Appearance → Running Apps.
+- **Switch running apps from the launcher** (macOS) — running-app icons in the right half of the search bar; `Cmd`+the badge digit on each icon jumps to that app. Toggle on/off in Settings → Appearance → Running Apps.
 
 ## Essential shortcuts
 
@@ -73,11 +73,11 @@ Built-ins:
 
 ## Running apps switcher (macOS)
 
-A floating strip of running-app icons sits outside the bordered launcher panel. Each icon has a corner number badge; press `Cmd`+the badge digit on the home screen to activate that app.
+When enabled, running-app icons fill the right half of the search bar (the search field takes the left half), right-aligned and growing leftward as more apps open. Each icon has a corner number badge; press `Cmd`+the badge digit on the home screen to activate that app. The launcher window stays the same size whether the row is shown or hidden.
 
 - **Stable order** — icons sit in alphabetical order and don't shuffle when you switch apps. The `Cmd`+digit for "Discord" stays the same until you launch or quit something.
 - **Ergonomic badge keys** — easy-to-reach keys are assigned first. With N running apps the order we pull from is `1, 2, 3, 9, 8, 4, 7, 6, 5` (badges then sorted ascending for the visual strip):
-  | Running apps | Badges shown |
+  | Running apps | Badges shown (left → right) |
   |---|---|
   | 4 | `1, 2, 3, 9` |
   | 5 | `1, 2, 3, 8, 9` (no `4`/`5`/`6`/`7`) |
@@ -88,7 +88,7 @@ A floating strip of running-app icons sits outside the bordered launcher panel. 
 
   So `Cmd+5`/`6`/`7` only do anything when you have 7+ apps open.
 - **Windowless apps** (Finder with no Finder windows, App Store, etc.) get a fresh window via a Dock-style "reopen" instead of an empty flash. Hidden apps (`Cmd+H`) are unhidden first.
-- **Placement** is configurable via Settings → Appearance → Running Apps: `None` / `Top` / `Right` (default) / `Bottom`. Setting `None` hides the strip and disables `Cmd`+digit switching.
+- **Show/hide** via Settings → Appearance → Running Apps (on/off toggle). Turning it off hides the row and disables `Cmd`+digit switching; the search bar then spans the full width.
 - **In command mode**, `Cmd+1`..`Cmd+5` keep their existing command-catalog semantics (calc / pomo / kill / shell / sys); the running-apps switcher only fires on the home screen.
 
 Persisted as `running_apps_placement=<value>` in `~/.look.config` — see [Configuration Reference](Configuration-Reference).
@@ -119,7 +119,7 @@ Open with `Cmd+Shift+,`.
 ### Appearance
 
 - **Theme**: 7 built-in presets (Catppuccin, Tokyo Night, Rose Pine, Gruvbox, Dracula, Kanagawa, Custom)
-- **Running Apps** (macOS only): placement of the running-apps switcher strip — `None` / `Top` / `Right` / `Bottom`. See [Running apps switcher](#running-apps-switcher-macos).
+- **Running Apps** (macOS only): on/off toggle for the running-apps switcher in the search bar. See [Running apps switcher](#running-apps-switcher-macos).
 - **Tint Color**: accent (RGB + opacity)
 - **Blur**: material and opacity
 - **Font**: name and size

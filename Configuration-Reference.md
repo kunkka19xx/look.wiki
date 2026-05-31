@@ -101,7 +101,7 @@ Fresh config reset behavior:
 - `settings_blur_multiplier` - settings panel blur intensity (0-1)
 
 ### Running apps switcher (macOS only)
-- `running_apps_placement` - placement of the floating running-app icon strip: `none` (hidden), `top`, `right` (default), `bottom`. When set to `none`, `Cmd+1`..`Cmd+9` switching is disabled. See [User Workflow → Running apps switcher](User-Workflow-and-Shortcuts#running-apps-switcher-macos) for badge-key semantics.
+- `running_apps_placement` - on/off for the running-apps switcher shown in the right half of the search bar: `none` (off) or `right` (on, default). When `none`, `Cmd+1`..`Cmd+9` switching is disabled. Legacy values `top`/`bottom` from older releases still load as "on" and normalize to `right` on next save. See [User Workflow → Running apps switcher](User-Workflow-and-Shortcuts#running-apps-switcher-macos) for badge-key semantics.
 
 The key is auto-appended to existing config files when you next click **Save Config** in the settings panel, so upgrading from an older Look install won't reset your other settings.
 
