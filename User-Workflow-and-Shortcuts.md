@@ -15,7 +15,7 @@
 - **Search clipboard history** — `c"meeting` finds the snippet you copied an hour ago.
 - **Translate or look up a word** — `t"hello` for quick translation (EN/VI/JA), `tw"word` for a definition panel.
 - **Regex, path, and kind-scoped search** — `r"^Visual.*`, `git/project/readme`, `a"safari`, `f"note`, `d"documents`.
-- **Switch running apps from the launcher** (macOS) — running-app icons in the right half of the search bar; `Cmd`+the badge digit on each icon jumps to that app. Toggle on/off in Settings → Appearance → Running Apps.
+- **Switch running apps from the launcher** — running-app icons in the right half of the search bar; the modifier + the badge digit on each icon jumps to that app (`Cmd+1`..`Cmd+9` on macOS, `Alt+1`..`Alt+9` on Linux and Windows). Toggle on/off in Settings → Appearance → Running Apps.
 
 ## Essential shortcuts
 
@@ -31,7 +31,7 @@
 | `Cmd+/` | Command mode (`calc`, `shell`, `kill`, `sys`, `pomo`) |
 | `:cmd` (e.g. `:calc 2+2`, `:kill chrome`, `:sys`, `:pomo`) | Jump to a command directly from the home screen |
 | `Cmd+1` … `Cmd+5` | In command mode: switch directly to `shell` / `calc` / `kill` / `sys` / `pomo` |
-| `Cmd+1` … `Cmd+9` | On the home screen (macOS): activate the running-app icon whose badge shows that digit. See [Running apps switcher](#running-apps-switcher-macos) |
+| `Cmd+1` … `Cmd+9` (macOS) / `Alt+1` … `Alt+9` (Linux, Windows) | On the home screen: activate the running-app icon whose badge shows that digit. See [Running apps switcher](#running-apps-switcher) |
 | `Cmd+Shift+,` | Open/close settings |
 | `Cmd+Shift+;` | Reload config |
 | `Escape` | Back / hide (context-aware) |
@@ -71,11 +71,11 @@ Built-ins:
   - `P` toggle music play/pause
   - Click the menu-bar timer icon → jump straight back into `/pomo`
 
-## Running apps switcher (macOS)
+## Running apps switcher
 
-When enabled, running-app icons fill the right half of the search bar (the search field takes the left half), right-aligned and growing leftward as more apps open. Each icon has a corner number badge; press `Cmd`+the badge digit on the home screen to activate that app. The launcher window stays the same size whether the row is shown or hidden.
+When enabled, running-app icons fill the right half of the search bar (the search field takes the left half), right-aligned and growing leftward as more apps open. Each icon has a corner number badge; press the modifier + that digit on the home screen to activate the app — `Cmd+1`..`Cmd+9` on macOS, `Alt+1`..`Alt+9` on Linux and Windows. The launcher window stays the same size whether the row is shown or hidden.
 
-- **Stable order** — icons sit in alphabetical order and don't shuffle when you switch apps. The `Cmd`+digit for "Discord" stays the same until you launch or quit something.
+- **Stable order** — icons sit in alphabetical order and don't shuffle when you switch apps. The modifier+digit for "Discord" stays the same until you launch or quit something.
 - **Ergonomic badge keys** — easy-to-reach keys are assigned first. With N running apps the order we pull from is `1, 2, 3, 9, 8, 4, 7, 6, 5` (badges then sorted ascending for the visual strip):
   | Running apps | Badges shown (left → right) |
   |---|---|
@@ -86,10 +86,14 @@ When enabled, running-app icons fill the right half of the search bar (the searc
   | 8 | `1, 2, 3, 4, 6, 7, 8, 9` |
   | 9 | `1, 2, 3, 4, 5, 6, 7, 8, 9` |
 
-  So `Cmd+5`/`6`/`7` only do anything when you have 7+ apps open.
+  So digits `5`/`6`/`7` only do anything when you have 7+ apps open.
+- **Per-OS sources and focus paths**:
+  - macOS — apps from `NSWorkspace.shared.runningApplications`; activation via `NSRunningApplication.activate()` with a Dock-style reopen for windowless apps.
+  - Linux — apps from `/proc`, filtered by what GNOME Shell considers a windowed app (Look's GNOME extension on Wayland) or by `wlr-foreign-toplevel` / X11 client-list / desktop-hints on other compositors. Focus goes through the GNOME extension D-Bus on GNOME Wayland, `wlr-foreign-toplevel-management` on sway/Hyprland, `i3-msg` on i3, or `_NET_ACTIVE_WINDOW` (x11rb) on other X11 WMs.
+  - Windows — running-window enumeration via Win32; focus via `SetForegroundWindow`.
 - **Windowless apps** (Finder with no Finder windows, App Store, etc.) get a fresh window via a Dock-style "reopen" instead of an empty flash. Hidden apps (`Cmd+H`) are unhidden first.
-- **Show/hide** via Settings → Appearance → Running Apps (on/off toggle). Turning it off hides the row and disables `Cmd`+digit switching; the search bar then spans the full width.
-- **In command mode**, `Cmd+1`..`Cmd+5` keep their existing command-catalog semantics (calc / pomo / kill / shell / sys); the running-apps switcher only fires on the home screen.
+- **Show/hide** via Settings → Appearance → Running Apps (on/off toggle). Turning it off hides the row and disables the activation shortcut; the search bar then spans the full width.
+- **In command mode**, `Cmd+1`..`Cmd+5` / `Ctrl+1`..`Ctrl+5` keep their existing command-catalog semantics (calc / pomo / kill / shell / sys); the running-apps switcher only fires on the home screen.
 
 Persisted as `running_apps_placement=<value>` in `~/.look.config` — see [Configuration Reference](Configuration-Reference).
 
@@ -119,7 +123,7 @@ Open with `Cmd+Shift+,`.
 ### Appearance
 
 - **Theme**: 7 built-in presets (Catppuccin, Tokyo Night, Rose Pine, Gruvbox, Dracula, Kanagawa, Custom)
-- **Running Apps** (macOS only): on/off toggle for the running-apps switcher in the search bar. See [Running apps switcher](#running-apps-switcher-macos).
+- **Running Apps**: on/off toggle for the running-apps switcher in the search bar. See [Running apps switcher](#running-apps-switcher).
 - **Tint Color**: accent (RGB + opacity)
 - **Blur**: material and opacity
 - **Font**: name and size
