@@ -112,15 +112,18 @@ Look is designed to need as few permissions as possible:
 
 ## Query prefixes
 
+Type a single `"` to browse all prefixes in an interactive menu, then pick one to drop it into the search field.
+
 - `a"term` apps only
 - `f"term` files only
 - `d"term` folders only
+- `rc"term` recent files/folders, newest activity first (`rc"` alone lists all) *(macOS for now)*
 - `r"pattern` regex mode
 - `c"term` clipboard history mode
 - `t"text` translate panel
 - `tw"text` dictionary lookup panel
 
-Path-like queries (for example `git/project/readme`) are also supported and bias path matches.
+Path-like queries (for example `git/project/readme`) are also supported and bias path matches. See [User Workflow and Shortcuts](User-Workflow-and-Shortcuts#query-prefixes) for the full reference.
 
 ## Uninstall
 

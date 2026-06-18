@@ -15,7 +15,10 @@
 - **Search clipboard history** — `c"meeting` finds the snippet you copied an hour ago.
 - **Translate or look up a word** — `t"hello` for quick translation (EN/VI/JA), `tw"word` for a definition panel.
 - **Regex, path, and kind-scoped search** — `r"^Visual.*`, `git/project/readme`, `a"safari`, `f"note`, `d"documents`.
+- **Browse recent files/folders** — `rc"` lists most-recent-activity first (what you opened through Look *plus* what recently appeared/changed on disk — downloads, screenshots); `rc"word` filters. *(macOS for now.)*
+- **Discover the prefixes** — don't remember a prefix? Type a single `"` to open a menu of every prefix with a description; pick one (click or `↑`/`↓` then `Enter`) to drop it into the search field, ready for your term.
 - **Switch running apps from the launcher** — running-app icons in the right half of the search bar; the modifier + the badge digit on each icon jumps to that app (`Cmd+1`..`Cmd+9` on macOS, `Alt+1`..`Alt+9` on Linux and Windows). Toggle on/off in Settings → Appearance → Running Apps.
+- **Move files to the Trash** — `Cmd+D` on the selected file/folder (or all picked items) moves them to the Trash. Recoverable and unconfirmed, like Finder's `Cmd+Delete`. Type `trash` to jump to the Trash folder; `Cmd+D` there empties it. *(macOS only for now.)*
 
 ## Essential shortcuts
 
@@ -28,6 +31,7 @@
 | `Cmd+C` | Copy selected file/folder |
 | `Cmd+P` | Toggle pick on selected file/folder (multi-select copy) |
 | `Cmd+Shift+P` | Clear all picked items |
+| `Cmd+D` | Move selected file/folder (or picked items) to Trash; on the Trash folder, empty the Trash *(macOS only for now)* |
 | `Cmd+/` | Command mode (`calc`, `shell`, `kill`, `sys`, `pomo`) |
 | `:cmd` (e.g. `:calc 2+2`, `:kill chrome`, `:sys`, `:pomo`) | Jump to a command directly from the home screen |
 | `Cmd+1` … `Cmd+5` | In command mode: switch directly to `shell` / `calc` / `kill` / `sys` / `pomo` |
@@ -43,6 +47,24 @@
 - `Up` / `Down`: selection movement (and `kill` process navigation)
 - `Cmd+1` / `Cmd+2` / `Cmd+3` / `Cmd+4`: jump directly to a command (shell, calc, kill, sys)
 - `Cmd+-`, `Cmd+=`, `Cmd+0`: temporary UI zoom out/in/reset
+
+## Query prefixes
+
+Type a single `"` to open a menu of every prefix below with a description — pick one (click or `↑`/`↓` then `Enter`) to drop it into the search field.
+
+| Prefix | Scope |
+|---|---|
+| `"` | Browse all prefixes (this menu) |
+| `a"word` | Apps only |
+| `f"word` | Files only |
+| `d"word` | Folders only |
+| `rc"word` | Recent files/folders, newest first (optional filter) — *macOS for now* |
+| `r"pattern` | Regex search (case-insensitive) |
+| `c"word` | Clipboard history search |
+| `t"word` | Web translate (VI/EN/JA) |
+| `tw"word` | Dictionary lookup panel |
+
+Path-like queries (for example `git/project/readme`) also work and bias path matches. See [Recent files & folders](#recent-files--folders-rc) and [Clipboard mode](#clipboard-mode-c) below for the details of those modes.
 
 ## Command mode (`Cmd+/` or `:cmd` from home)
 
@@ -103,6 +125,36 @@ Persisted as `running_apps_placement=<value>` in `~/.look.config` — see [Confi
 - The right panel switches to a **Picked (N)** list while the set is non-empty: each row has an `X` to remove a single item, plus a **Clear all** button.
 - `Cmd+Shift+P` clears the entire set and the pasteboard.
 - File/folder copies (both `Cmd+C` and `Cmd+P`) are excluded from the in-memory clipboard history.
+
+## Delete to Trash (`Cmd+D`)
+
+*macOS only for now.*
+
+- `Cmd+D` on the focused file/folder moves it to the Trash. If items are picked (`Cmd+P`), it moves the whole picked set instead.
+- It's **immediate and unconfirmed** — like Finder's `Cmd+Delete` — because moving to the Trash is recoverable, not permanent deletion. Trashed rows disappear from the results right away; recover them from the Trash if needed.
+- Apps, clipboard rows, and items that no longer exist are skipped; the home directory and the filesystem root are protected and can't be trashed.
+
+### Emptying the Trash
+
+- Type `trash` to pin the **Trash** quick folder. `Enter` opens it in Finder; its preview shows how many items it holds.
+- With the Trash folder selected, `Cmd+D` **empties** it. This is permanent, so it asks to confirm — `Y`/`Enter` to empty, `N`/`Esc` to cancel.
+- The Trash is protected by macOS, so Look empties it through Finder. The first time, macOS asks for permission to control Finder (manage it under `System Settings > Privacy & Security > Automation`). Moving individual files to the Trash needs no permission.
+
+## Recent files & folders (`rc"`)
+
+*macOS for now.*
+
+- prefix: `rc"` lists recent files/folders; `rc"<word>` filters by name/path.
+- Ordered by **most recent activity first** — the later of "you opened it through Look" and "it appeared/changed on disk" (downloads, screenshots show up even before you open them).
+- Files and folders only (apps and clipboard are excluded); `Enter` opens the selected item.
+
+## Quick folders
+
+Typing a folder's name pins it to the top of results (open with `Enter`, reveal with `Cmd+F`). These are pinned even when the folder isn't part of the indexed file roots:
+
+- **Home folders** — `Desktop`, `Documents`, `Downloads`, `Pictures`, `Movies`, `Music`.
+- **`Applications`** — pins the `/Applications` folder. The indexer only walks Desktop/Documents/Downloads, so this is the way to jump to `/Applications`; the apps *inside* it stay searchable as apps (`a"`), not folders. *(macOS.)*
+- **`Trash`** — pins the Trash; `Cmd+D` on it empties the Trash. See [Emptying the Trash](#emptying-the-trash).
 
 ## Clipboard mode (`c"`)
 
