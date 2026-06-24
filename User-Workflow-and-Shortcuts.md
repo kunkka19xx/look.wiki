@@ -19,6 +19,7 @@
 - **Discover the prefixes** — don't remember a prefix? Type a single `"` to open a menu of every prefix with a description; pick one (click or `↑`/`↓` then `Enter`) to drop it into the search field, ready for your term.
 - **Switch running apps from the launcher** — running-app icons in the right half of the search bar; the modifier + the badge digit on each icon jumps to that app (`Cmd+1`..`Cmd+9` on macOS, `Alt+1`..`Alt+9` on Linux and Windows). Toggle on/off in Settings → Appearance → Running Apps.
 - **Move files to the Trash** — `Cmd+D` on the selected file/folder (or all picked items) moves them to the Trash. Recoverable and unconfirmed, like Finder's `Cmd+Delete`. Type `trash` to jump to the Trash folder; `Cmd+D` there empties it. *(macOS only for now.)*
+- **Ask a question or look something up** — with AI features on (macOS, default), a question or an entity that isn't on your Mac (e.g. `sir alex ferguson`) shows an answer card from DuckDuckGo/Wikipedia or the on-device Apple Intelligence model, plus Google search suggestions. See [AI answers and web suggestions](#ai-answers-and-web-suggestions-macos). *(Opt-out anytime.)*
 
 ## Essential shortcuts
 
@@ -140,6 +141,16 @@ Persisted as `running_apps_placement=<value>` in `~/.look.config` — see [Confi
 - With the Trash folder selected, `Cmd+D` **empties** it. This is permanent, so it asks to confirm — `Y`/`Enter` to empty, `N`/`Esc` to cancel.
 - The Trash is protected by macOS, so Look empties it through Finder. The first time, macOS asks for permission to control Finder (manage it under `System Settings > Privacy & Security > Automation`). Moving individual files to the Trash needs no permission.
 
+## AI answers and web suggestions (macOS)
+
+*macOS only.* On by default; powered by on-device **Apple Intelligence**. Toggle in Settings → Advanced ("Enable AI & web answers") or with `ai_enabled` in `~/.look.config` (provider stored as `ai_provider`).
+
+- **Answer card.** A question, an entity with no local match (e.g. `sir alex ferguson`), or an instant-answer pattern (weather, currency, crypto) shows a Spotlight-style card above the results. Sources resolve independently and each appears as it lands — local **Calculator** first, then **DuckDuckGo** and **Wikipedia**, falling back to a streaming on-device **Apple Intelligence** answer when no web source has one. Click a source label to open it; the copy button copies that block.
+- **Search suggestions.** For plain text queries (2+ characters), Google autocomplete rows appear under the results. `Enter` on a suggestion — or `Cmd/Ctrl+Enter` on your query — runs a web search in your default browser.
+- **Query rewrite.** A natural-language query that finds nothing locally is rewritten by the on-device model and searched again. It only runs when the raw query came up empty, so it never overrides results you can already see.
+
+**Network note.** While AI features are on, the answer card's web sources and the Google suggestions send your typed query to those services (DuckDuckGo, Wikipedia, Google). The on-device model makes no network calls of its own. Set `ai_enabled = false` to disable all of it.
+
 ## Recent files & folders (`rc"`)
 
 *macOS for now.*
@@ -184,6 +195,7 @@ Open with `Cmd+Shift+,`.
 
 ### Advanced
 
+- **Enable AI & web answers** (macOS): on/off for the AI answer card, Google search suggestions, and on-device query rewrite (`ai_enabled`). See [AI answers and web suggestions](#ai-answers-and-web-suggestions-macos).
 - Background image (path, layout mode, opacity, blur)
 - Indexing settings (File Scan Depth: 1-12, File Scan Limit: 500-50000)
 - Backend log level

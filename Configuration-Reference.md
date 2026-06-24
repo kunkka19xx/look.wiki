@@ -105,6 +105,22 @@ Fresh config reset behavior:
 
 The key is auto-appended to existing config files when you next click **Save Config** in the settings panel, so upgrading from an older Look install won't reset your other settings.
 
+### AI & web answers (macOS)
+- `ai_enabled` - `true`/`false`, default `true`. Master switch for the AI answer card, Google search suggestions, and on-device query rewrite. UI label is "Enable AI & web answers". When `false`, none of these run and no queries are sent to the web from them.
+- `ai_provider` - which backend powers AI answers/query understanding. Currently `appleIntelligence` (on-device Apple Intelligence) is the only value.
+
+The keys are auto-appended on next **Save Config**, so older installs keep their other settings.
+
 ## Translation
 
 - translation mode (`t"`/`tw"`) uses network requests
+
+## AI & web answers (macOS)
+
+When `ai_enabled` is on (default), Look adds — macOS only:
+
+- an **answer card** for questions and entities with no local match (e.g. `sir alex ferguson`), resolved from Calculator, DuckDuckGo, and Wikipedia, falling back to a streaming on-device Apple Intelligence answer
+- **Google search suggestions** under the results for plain text queries (2+ chars)
+- **query rewrite**: a natural-language query that finds nothing locally is rewritten by the on-device model and re-searched (never overrides results already shown)
+
+Network note: while on, the answer card's web sources and the Google suggestions send your typed query to those services (DuckDuckGo, Wikipedia, Google). The on-device model itself makes no network calls. Set `ai_enabled = false` to turn all of it off. See [User Workflow → AI answers and web suggestions](User-Workflow-and-Shortcuts#ai-answers-and-web-suggestions-macos).

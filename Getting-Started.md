@@ -96,7 +96,7 @@ Look is designed to need as few permissions as possible:
 - **No Accessibility permission** required (macOS)
 - **No Full Disk Access** required — Look indexes standard user directories. Add extras via `file_scan_extra_roots` in `~/.look.config`.
 - **No Screen Recording** required (macOS)
-- **Network access** is used only for explicit actions: `t"` translation, `tw"` dictionary lookup, and `Cmd/Ctrl+Enter` web search
+- **Network access** is used for explicit actions — `t"` translation, `tw"` dictionary lookup, `Cmd/Ctrl+Enter` web search — and, when **AI features** are enabled (macOS, on by default), for live Google search suggestions and the DuckDuckGo/Wikipedia answer card as you type. The on-device Apple Intelligence model runs locally. Disable it with `ai_enabled = false` in `~/.look.config` or in Settings. Local search and indexing never make network calls.
 
 ## Basic usage
 
