@@ -106,10 +106,9 @@ Fresh config reset behavior:
 The key is auto-appended to existing config files when you next click **Save Config** in the settings panel, so upgrading from an older Look install won't reset your other settings.
 
 ### AI & web answers (macOS)
-- `ai_enabled` - `true`/`false`, default `true`. Master switch for the AI answer card, Google search suggestions, and on-device query rewrite. UI label is "Enable AI & web answers". When `false`, none of these run and no queries are sent to the web from them.
-- `ai_provider` - which backend powers AI answers/query understanding. Currently `appleIntelligence` (on-device Apple Intelligence) is the only value.
+- `ai_enabled` - `true`/`false`, default `true`. Master switch for the AI answer card, Google search suggestions, and on-device query rewrite (powered by Apple Intelligence). UI label is "Enable AI & web answers". When `false`, none of these run and no queries are sent to the web from them.
 
-The keys are auto-appended on next **Save Config**, so older installs keep their other settings.
+The key is auto-appended on next **Save Config**, so older installs keep their other settings.
 
 ## Translation
 

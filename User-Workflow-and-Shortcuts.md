@@ -143,7 +143,7 @@ Persisted as `running_apps_placement=<value>` in `~/.look.config` — see [Confi
 
 ## AI answers and web suggestions (macOS)
 
-*macOS only.* On by default; powered by on-device **Apple Intelligence**. Toggle in Settings → Advanced ("Enable AI & web answers") or with `ai_enabled` in `~/.look.config` (provider stored as `ai_provider`).
+*macOS only.* On by default; powered by on-device **Apple Intelligence**. Toggle in Settings → Advanced ("Enable AI & web answers") or with `ai_enabled` in `~/.look.config`.
 
 - **Answer card.** A question, an entity with no local match (e.g. `sir alex ferguson`), or an instant-answer pattern (weather, currency, crypto) shows a Spotlight-style card above the results. Sources resolve independently and each appears as it lands — local **Calculator** first, then **DuckDuckGo** and **Wikipedia**, falling back to a streaming on-device **Apple Intelligence** answer when no web source has one. Click a source label to open it; the copy button copies that block.
 - **Search suggestions.** For plain text queries (2+ characters), Google autocomplete rows appear under the results. `Enter` on a suggestion — or `Cmd/Ctrl+Enter` on your query — runs a web search in your default browser.
