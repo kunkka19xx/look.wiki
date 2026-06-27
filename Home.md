@@ -2,7 +2,7 @@
 
 Welcome to the `look` project wiki.
 
-`look` is a keyboard-first, local-first launcher for macOS, Windows, and Linux — with a lightweight Rust core.
+`look` is a keyboard-first, local-first launcher for macOS, Windows, and Linux, with a lightweight Rust core.
 
 ## Who this wiki is for
 
@@ -11,7 +11,7 @@ Welcome to the `look` project wiki.
 
 ## Quick links
 
-- 📘 [Docs site](https://noah-code.com/docs/look) — hosted, searchable docs
+- 📘 [Docs site](https://noah-code.com/docs/look) - hosted, searchable docs
 - [Getting Started](Getting-Started)
 - [User Workflow and Shortcuts](User-Workflow-and-Shortcuts)
 - [Configuration Reference](Configuration-Reference)

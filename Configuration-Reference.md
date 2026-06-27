@@ -1,5 +1,7 @@
 # Configuration Reference
 
+For UI/settings behavior see [docs/user-guide.md](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#settings-and-config); for backend keys and defaults see [docs/backend-guide.md](https://github.com/kunkka19xx/look/blob/main/docs/backend-guide.md). This page is the consolidated key list.
+
 Runtime config file:
 
 - default: `~/.look.config`
@@ -101,7 +103,7 @@ Fresh config reset behavior:
 - `settings_blur_multiplier` - settings panel blur intensity (0-1)
 
 ### Running apps switcher
-- `running_apps_placement` - on/off for the running-apps switcher shown in the right half of the search bar: `none` (off) or `right` (on, default). When `none`, the activation shortcut (`Cmd+1`..`Cmd+9` on macOS, `Alt+1`..`Alt+9` on Linux and Windows) is disabled. Legacy values `top`/`bottom` from older releases still load as "on" and normalize to `right` on next save. See [User Workflow → Running apps switcher](User-Workflow-and-Shortcuts#running-apps-switcher) for badge-key semantics.
+- `running_apps_placement` - on/off for the running-apps switcher shown in the right half of the search bar: `none` (off) or `right` (on, default). When `none`, the activation shortcut (`Cmd+1`..`Cmd+9` on macOS, `Alt+1`..`Alt+9` on Linux and Windows) is disabled. Legacy values `top`/`bottom` from older releases still load as "on" and normalize to `right` on next save. See [docs/features.md → Running apps switcher](https://github.com/kunkka19xx/look/blob/main/docs/features.md#running-apps-switcher) for badge-key semantics.
 
 The key is auto-appended to existing config files when you next click **Save Config** in the settings panel, so upgrading from an older Look install won't reset your other settings.
 
@@ -110,16 +112,6 @@ The key is auto-appended to existing config files when you next click **Save Con
 
 The key is auto-appended on next **Save Config**, so older installs keep their other settings.
 
-## Translation
+## Translation and AI & web answers (macOS)
 
-- translation mode (`t"`/`tw"`) uses network requests
-
-## AI & web answers (macOS)
-
-When `ai_enabled` is on (default), Look adds — macOS only:
-
-- an **answer card** for questions and entities with no local match (e.g. `sir alex ferguson`), resolved from Calculator, DuckDuckGo, and Wikipedia, falling back to a streaming on-device Apple Intelligence answer
-- **Google search suggestions** under the results for plain text queries (2+ chars)
-- **query rewrite**: a natural-language query that finds nothing locally is rewritten by the on-device model and re-searched (never overrides results already shown)
-
-Network note: while on, the answer card's web sources and the Google suggestions send your typed query to those services (DuckDuckGo, Wikipedia, Google). The on-device model itself makes no network calls. Set `ai_enabled = false` to turn all of it off. See [User Workflow → AI answers and web suggestions](User-Workflow-and-Shortcuts#ai-answers-and-web-suggestions-macos).
+`t"` / `tw"` translation uses network requests. `ai_enabled` (default `true`, macOS) is the master switch for the answer card, Google search suggestions, and on-device query rewrite; set it to `false` to turn all of them off. The behavior and network details are documented in [docs/user-guide.md](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#ai-answers-and-web-suggestions-macos).
