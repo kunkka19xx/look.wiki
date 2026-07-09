@@ -6,14 +6,14 @@ Canonical architecture document:
 
 ## High-level stack
 
-- **UI shell**: SwiftUI/AppKit (`apps/macos`)
-- **Bridge**: FFI C ABI (`bridge/ffi`)
-- **Core engine**: Rust (`core/engine`, plus indexing/matching/ranking/storage crates)
-- **Persistence**: SQLite (`look.db`)
+- **UI shells**: SwiftUI/AppKit (`apps/macos`), Tauri v2 with vanilla HTML/CSS/JS (`apps/linows`, Windows + Linux)
+- **Bridge**: FFI C ABI (`bridge/ffi`, macOS only; the Tauri app depends on core crates directly)
+- **Core engine**: Rust (`core/engine`, plus indexing/matching/ranking/storage crates; `core/answers` for web answer sources, `core/todo` for the shared task backend)
+- **Persistence**: SQLite (`look.db`, shared by both shells)
 
 ## Query path
 
-`User input -> Swift debounce -> FFI search call -> Rust parse/match/rank -> top-k results -> Swift render`
+`User input -> shell debounce -> search call (FFI on macOS, Tauri command on Windows/Linux) -> Rust parse/match/rank -> top-k results -> shell render`
 
 ## Data lifecycle
 

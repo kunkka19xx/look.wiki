@@ -25,13 +25,15 @@ Format:
 - `file_scan_roots`
 - `file_scan_extra_roots` (user-specific directories added on top of default roots)
 - `file_scan_depth` (default: 4, range: 1-12)
-- `file_scan_limit` (default: 4000, range: 500-50000)
+- `file_scan_limit` (default: 8000, range: 500-50000)
 - `file_exclude_paths`
 - `lazy_indexing_enabled` (default: true)
 - `skip_dir_names`
 - `alias_<keyword>` (search aliases for app + System Settings intent expansion)
+- `ai_enabled` (default: true) - gates all network answer features: answer card (Wikipedia, DuckDuckGo), currency/weather/crypto converters, and web search suggestions; on macOS also the on-device Apple Intelligence fallback. Set `false` to run fully offline.
 - `backend_log_level`
 - `launch_at_login`
+- `arch_disable_gpu`, `arch_disable_blur` (Linux, default: false) - opt-in workarounds for WebKitGTK ghost rendering on some stacks; see [Troubleshooting](Troubleshooting)
 
 ## Lazy indexing
 
@@ -85,6 +87,9 @@ Fresh config reset behavior:
 ### Theme
 - `ui_theme` - theme preset (catppuccin, tokyoNight, rosePine, gruvbox, dracula, kanagawa, custom)
 
+### Layout
+- `inner_gap` - home-screen gap in px (0-24, default: 0). 0 keeps the classic framed panel; above 0 the home screen splits into floating tiles, each with its own theme border. Shared between the macOS and Windows/Linux apps. Ignored (and the slider disabled) on environments that can't composite the floating look.
+
 ### Appearance
 - `ui_tint_red`, `ui_tint_green`, `ui_tint_blue`, `ui_tint_opacity`
 - `ui_blur_material`, `ui_blur_opacity`
@@ -107,6 +112,7 @@ Fresh config reset behavior:
 
 The key is auto-appended to existing config files when you next click **Save Config** in the settings panel, so upgrading from an older Look install won't reset your other settings.
 
+<<<<<<< Updated upstream
 ### AI & web answers (macOS)
 - `ai_enabled` - `true`/`false`, default `true`. Master switch for the AI answer card, Google search suggestions, and on-device query rewrite (powered by Apple Intelligence). UI label is "Enable AI & web answers". When `false`, none of these run and no queries are sent to the web from them.
 
@@ -115,3 +121,9 @@ The key is auto-appended on next **Save Config**, so older installs keep their o
 ## Translation and AI & web answers (macOS)
 
 `t"` / `tw"` translation uses network requests. `ai_enabled` (default `true`, macOS) is the master switch for the answer card, Google search suggestions, and on-device query rewrite; set it to `false` to turn all of them off. The behavior and network details are documented in [docs/user-guide.md](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#ai-answers-and-web-suggestions-macos).
+=======
+## Network features
+
+- translation mode (`t"`/`tw"`) uses network requests
+- web answers (answer card, currency/weather/crypto, search suggestions) use network requests; gate with `ai_enabled`
+>>>>>>> Stashed changes
