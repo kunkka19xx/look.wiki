@@ -27,8 +27,10 @@ Format:
 - `file_scan_depth` (default: 4, range: 1-12)
 - `file_scan_limit` (default: 8000, range: 500-50000)
 - `file_exclude_paths`
+- `ignored_patterns_<group>` - gitignore-style path globs to skip files during indexing (`*`, `**`, `?`, `[abc]`; patterns joined with `|`). Any number of `ignored_patterns_*` keys are merged; matches files only, not folders
 - `lazy_indexing_enabled` (default: true)
 - `skip_dir_names`
+- `clipboard_history_limit` (default: 10, range: 10-100) - number of text clips kept in `c"` history
 - `alias_<keyword>` (search aliases for app + System Settings intent expansion)
 - `ai_enabled` (default: true) - gates all network answer features: answer card (Wikipedia, DuckDuckGo), currency/weather/crypto converters, and web search suggestions; on macOS also the on-device Apple Intelligence fallback. Set `false` to run fully offline.
 - `backend_log_level`
@@ -112,7 +114,6 @@ Fresh config reset behavior:
 
 The key is auto-appended to existing config files when you next click **Save Config** in the settings panel, so upgrading from an older Look install won't reset your other settings.
 
-<<<<<<< Updated upstream
 ### AI & web answers (macOS)
 - `ai_enabled` - `true`/`false`, default `true`. Master switch for the AI answer card, Google search suggestions, and on-device query rewrite (powered by Apple Intelligence). UI label is "Enable AI & web answers". When `false`, none of these run and no queries are sent to the web from them.
 
@@ -121,9 +122,3 @@ The key is auto-appended on next **Save Config**, so older installs keep their o
 ## Translation and AI & web answers (macOS)
 
 `t"` / `tw"` translation uses network requests. `ai_enabled` (default `true`, macOS) is the master switch for the answer card, Google search suggestions, and on-device query rewrite; set it to `false` to turn all of them off. The behavior and network details are documented in [docs/user-guide.md](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#ai-answers-and-web-suggestions-macos).
-=======
-## Network features
-
-- translation mode (`t"`/`tw"`) uses network requests
-- web answers (answer card, currency/weather/crypto, search suggestions) use network requests; gate with `ai_enabled`
->>>>>>> Stashed changes
