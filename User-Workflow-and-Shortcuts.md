@@ -28,9 +28,13 @@ Path-like queries (for example `git/project/readme`) also work and bias path mat
 ## Common actions
 
 - `Enter` open, `Cmd/Ctrl+F` reveal in file manager, `Cmd/Ctrl+Enter` web search
+- `Cmd/Ctrl+E` edit the selected file or folder, `Cmd/Ctrl+T` open a terminal there; both act through the tools you named in `~/.look/config` (see [Configuration Reference](Configuration-Reference#preferred-tools))
+- `Cmd/Ctrl+K` action menu for the selected row: every verb it accepts, each with its chord and the declared tool's name
 - `Cmd/Ctrl+C` copy, `Cmd/Ctrl+P` multi-pick toggle, `Cmd/Ctrl+Shift+P` clear picks
 - `Cmd+D` move to Trash; on the Trash folder, empty it (macOS for now)
 - `Cmd/Ctrl+/` command mode (`calc`, `shell`, `kill`, `sys`, `pomo`), or `:cmd` from the home screen
 - Running-apps switcher: modifier + the badge digit on each icon (`Cmd+1`..`Cmd+9` on macOS, `Alt+1`..`Alt+9` on Linux and Windows)
+
+Rows of your own, declared in `~/.look/sources/*.toml`, are indexed and ranked next to apps and files, and can carry their own verbs and drill-downs: see [docs/user-sources.md](https://github.com/kunkka19xx/look/blob/main/docs/user-sources.md).
 
 Full shortcut tables, command-mode details, the pomodoro timer, multi-pick, the running-apps badge-key layout, AI answers, and the settings panel are all documented in [docs/user-guide.md](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md).

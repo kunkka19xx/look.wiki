@@ -26,5 +26,5 @@ Welcome to the `look` project wiki.
 - SwiftUI shell (macOS) + Tauri v2 shell (Windows/Linux), both backed by Rust engine,
 - bounded query-time scoring for stable latency (typical search under 1 ms on a 2000-item index),
 - usage-aware ranking feedback loop,
-- customizable themes and query aliases via `~/.look.config`,
+- customizable themes, query aliases, preferred tools, and your own source rows via `~/.look/config` and `~/.look/sources/`,
 - no Accessibility, Full Disk Access, or Screen Recording permissions required.

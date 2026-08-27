@@ -4,10 +4,13 @@ For UI/settings behavior see [docs/user-guide.md](https://github.com/kunkka19xx/
 
 Runtime config file:
 
-- default: `~/.look.config`
+- default: `~/.look/config`
+- legacy `~/.look.config` is migrated into `~/.look/` automatically on first run
 - override: `LOOK_CONFIG_PATH=/path/to/config`
 - reload in app: `Cmd+Shift+;`
 - reset in app: `Settings -> Advanced -> Create Fresh Config` (confirmation popup)
+
+Your own rows live next to it, in `~/.look/sources/*.toml` (`LOOK_SOURCES_DIR` repoints the directory). Those are declarations, not config keys: see [docs/user-sources.md](https://github.com/kunkka19xx/look/blob/main/docs/user-sources.md).
 
 Format:
 
@@ -32,10 +35,33 @@ Format:
 - `skip_dir_names`
 - `clipboard_history_limit` (default: 10, range: 10-100) - number of text clips kept in `c"` history
 - `alias_<keyword>` (search aliases for app + System Settings intent expansion)
-- `ai_enabled` (default: true) - gates all network answer features: answer card (Wikipedia, DuckDuckGo), currency/weather/crypto converters, and web search suggestions; on macOS also the on-device Apple Intelligence fallback. Set `false` to run fully offline.
+- `localized_app_names` (default: false, macOS 15.4+) - index apps and System Settings under their localized names too; slows the first index pass
+- `ai_enabled` (default: true, all platforms) - gates all network answer features: answer card (Wikipedia, DuckDuckGo), currency/weather/crypto converters, and web search suggestions; on macOS also the on-device Apple Intelligence fallback. Set `false` to run fully offline.
 - `backend_log_level`
 - `launch_at_login`
 - `arch_disable_gpu`, `arch_disable_blur` (Linux, default: false) - opt-in workarounds for WebKitGTK ghost rendering on some stacks; see [Troubleshooting](Troubleshooting)
+
+## Preferred tools
+
+Name the editor, terminal, and file manager Look should hand a row to. Four optional keys, with no Settings control: edit `~/.look/config` and reload with `Cmd+Shift+;`.
+
+- `text_editor` - editing one file (`Cmd/Ctrl+E` on a file row), for example `nvim`, `hx`, `micro`, `zed`
+- `code_editor` - opening a project folder (`Cmd/Ctrl+E` on a folder row), for example `zed`, `code`, `cursor`, `xcode`
+- `terminal` - `Cmd/Ctrl+T`, and the host for any terminal editor, for example `ghostty`, `iterm`, `kitty`, `wezterm`, `gnome-terminal`
+- `file_manager` - the `Cmd/Ctrl+F` reveal target, for example `nautilus`, `dolphin`, `thunar`, `finder`
+
+Behavior:
+
+- a value is a tool **name**, never a command with its own arguments; `text_editor=nvim -u NONE` will not work
+- case, a trailing `.app`, and a leading directory are forgiven, so `Zed`, `Zed.app`, and `/opt/homebrew/bin/zed` all mean `zed`; a full path pins that exact build
+- declaring only one of `text_editor` / `code_editor` covers both file and folder rows
+- a terminal editor (`nvim`, `helix`, `micro`, ...) needs `terminal` declared too; Look then runs it inside that terminal at the right path
+- app rows get neither edit nor terminal; reveal still works on them
+- an undeclared key means the system default, which is what Look did before these keys existed
+- a value that cannot work says why, rather than doing nothing (Warp and Hyper cannot be told to run a command)
+- a `~/.look/sources/` block declaring its own `open` / `edit` / `terminal` / `reveal` beats these keys, for that block's rows only
+
+Full reference: [docs/user-guide.md → Preferred tools](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#preferred-tools).
 
 ## Lazy indexing
 
@@ -75,22 +101,24 @@ Default alias presets (fresh config files):
 
 Preset updates:
 
-- presets are written automatically only when `~/.look.config` is created for the first time
-- app updates do not rewrite existing config files, so existing users can add new `alias_*` keys manually
+- presets are written when the config file is created for the first time
+- on Linux and Windows, a later update appends any default key your file is missing under an `# Added by look update` marker; values you already set are never rewritten
+- on macOS, missing keys are written on your next **Save Config** in the settings panel
+- keys that ship commented out in the default file (the preferred-tool keys) are never appended: declaring them is opt-in
 
 Fresh config reset behavior:
 
 - `Create Fresh Config` replaces the current config file with the latest default template
-- reset uses active config path (`LOOK_CONFIG_PATH` when set, otherwise `~/.look.config`)
+- reset uses active config path (`LOOK_CONFIG_PATH` when set, otherwise `~/.look/config`)
 - reset replaces custom values in that file (use manual edit + `Cmd+Shift+;` for partial changes)
 
 ## UI keys
 
 ### Theme
-- `ui_theme` - theme preset (catppuccin, tokyoNight, rosePine, gruvbox, dracula, kanagawa, custom)
+- `ui_theme` - theme preset (catppuccin, tokyoNight, rosePine, gruvbox, dracula, kanagawa, kindle, liquid, custom). `liquid` needs macOS 26 and falls back to the classic surface below that. Empty means the `ui_*` keys alone decide the look
 
 ### Layout
-- `inner_gap` - home-screen gap in px (0-24, default: 0). 0 keeps the classic framed panel; above 0 the home screen splits into floating tiles, each with its own theme border. Shared between the macOS and Windows/Linux apps. Ignored (and the slider disabled) on environments that can't composite the floating look.
+- `inner_gap` - home-screen gap in px (0-24; fresh configs ship `7`, an absent key means 0). 0 keeps the classic framed panel; above 0 the home screen splits into floating tiles, each with its own theme border. Shared between the macOS and Windows/Linux apps. Ignored (and the slider disabled) on environments that can't composite the floating look.
 
 ### Appearance
 - `ui_tint_red`, `ui_tint_green`, `ui_tint_blue`, `ui_tint_opacity`
@@ -114,11 +142,18 @@ Fresh config reset behavior:
 
 The key is auto-appended to existing config files when you next click **Save Config** in the settings panel, so upgrading from an older Look install won't reset your other settings.
 
-### AI & web answers (macOS)
-- `ai_enabled` - `true`/`false`, default `true`. Master switch for the AI answer card, Google search suggestions, and on-device query rewrite (powered by Apple Intelligence). UI label is "Enable AI & web answers". When `false`, none of these run and no queries are sent to the web from them.
+### Super actions
+- `super_actions_enabled` - `true`/`false`, default `true`. The empty-state strip of quick toggles (Bluetooth, Wi-Fi, theme, keep awake, and so on). `false` hides the strip and disables its letter accelerators.
 
-The key is auto-appended on next **Save Config**, so older installs keep their other settings.
+### AI & web answers
+- `ai_enabled` - `true`/`false`, default `true`, all platforms. Master switch for the answer card, Google search suggestions, and (macOS) on-device query rewrite. UI label is "Enable AI & web answers". When `false`, none of these run and no queries are sent to the web from them.
+- `ai_provider` - `appleIntelligence` (default) or `ollama`. macOS; there is no on-device model on Linux/Windows, so the card there uses web sources only.
+- `ollama_host` - default `http://localhost:11434`, used when `ai_provider=ollama`.
+- `ollama_model` - default `qwen3.5:4b`.
+- `ai_allow_remote_context` - `true`/`false`, default `false`. Whether your calendar, clipboard, and remembered facts may be attached to prompts when inference is **not** on this machine (a non-loopback `ollama_host`, or a cloud-routed model). Off means those answers are computed without that context and say so.
 
-## Translation and AI & web answers (macOS)
+The macOS keys are auto-appended on next **Save Config**, so older installs keep their other settings.
 
-`t"` / `tw"` translation uses network requests. `ai_enabled` (default `true`, macOS) is the master switch for the answer card, Google search suggestions, and on-device query rewrite; set it to `false` to turn all of them off. The behavior and network details are documented in [docs/user-guide.md](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#ai-answers-and-web-suggestions-macos).
+## Translation and AI & web answers
+
+`t"` / `tw"` translation uses network requests. `ai_enabled` (default `true`) is the master switch for the answer card, Google search suggestions, and, on macOS, on-device query rewrite; set it to `false` to turn all of them off. The behavior and network details are documented in [docs/user-guide.md](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#ai-answers-and-web-suggestions-macos-linux-windows).
