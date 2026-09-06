@@ -121,6 +121,7 @@ Fresh config reset behavior:
 - `ui_theme` - theme preset (catppuccin, tokyoNight, rosePine, gruvbox, dracula, kanagawa, kindle, liquid, custom). `liquid` needs macOS 26 and falls back to the classic surface below that. Empty means the `ui_*` keys alone decide the look
 
 ### Layout
+- `ui_surface_radius` - one multiplier on the resting corner rounding of every surface at once: the window, the top bar, the super-action tiles, the controls. Range 0 to 2.5, default 1.5; 0 is square. Settings -> Appearance -> Corner Radius
 - `inner_gap` - home-screen gap in px (0-24; fresh configs ship `7`, an absent key means 0). 0 keeps the classic framed panel; above 0 the home screen splits into floating tiles, each with its own theme border. Shared between the macOS and Windows/Linux apps. Ignored (and the slider disabled) on environments that can't composite the floating look.
 
 ### Appearance
