@@ -34,7 +34,10 @@ Path-like queries (for example `git/project/readme`) also work and bias path mat
 - `Cmd+D` move to Trash; on the Trash folder, empty it (macOS for now)
 - `Cmd/Ctrl+/` command mode (`calc`, `shell`, `kill`, `sys`, `pomo`), or `:cmd` from the home screen
 - Running-apps switcher: modifier + the badge digit on each icon (`Cmd+1`..`Cmd+9` on macOS, `Alt+1`..`Alt+9` on Linux and Windows)
+- Super actions: on the empty home screen, modifier + a tile's highlighted letter (`Cmd` on macOS, `Alt` on Linux and Windows). A letter belongs to its tile, so one you have taken off the strip does nothing
 
-Rows of your own, declared in `~/.look/sources/*.toml`, are indexed and ranked next to apps and files, and can carry their own verbs and drill-downs: see [docs/user-sources.md](https://github.com/kunkka19xx/look/blob/main/docs/user-sources.md).
+Rows of your own, declared in `~/.look/sources/*.toml`, are indexed and ranked next to apps and files, and can carry their own verbs and drill-downs; a block declaring `applies` puts one of your verbs on the `Cmd/Ctrl+K` menu of rows it did not produce: see [docs/user-sources.md](https://github.com/kunkka19xx/look/blob/main/docs/user-sources.md).
+
+The Super Actions strip is a drawing in `~/.look/super-actions.toml` - which tiles, where, how big, plus tiles of your own: see [docs/user-guide.md](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#super-actions). Both files reload on `Cmd+Shift+;` (macOS) / `Ctrl+Shift+;` (Linux, Windows), the same chord that reloads the config.
 
 Full shortcut tables, command-mode details, the pomodoro timer, multi-pick, the running-apps badge-key layout, AI answers, and the settings panel are all documented in [docs/user-guide.md](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md).

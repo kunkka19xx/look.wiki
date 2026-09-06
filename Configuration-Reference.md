@@ -7,10 +7,12 @@ Runtime config file:
 - default: `~/.look/config`
 - legacy `~/.look.config` is migrated into `~/.look/` automatically on first run
 - override: `LOOK_CONFIG_PATH=/path/to/config`
-- reload in app: `Cmd+Shift+;`
+- reload in app: `Cmd+Shift+;` (macOS) / `Ctrl+Shift+;` (Linux, Windows). Also re-reads `~/.look/sources/` and `~/.look/super-actions.toml`
 - reset in app: `Settings -> Advanced -> Create Fresh Config` (confirmation popup)
 
 Your own rows live next to it, in `~/.look/sources/*.toml` (`LOOK_SOURCES_DIR` repoints the directory). Those are declarations, not config keys: see [docs/user-sources.md](https://github.com/kunkka19xx/look/blob/main/docs/user-sources.md).
+
+The Super Actions grid lives next to it too, in `~/.look/super-actions.toml`: which tiles, where, how big, plus tiles of your own. Seeded on first run; delete it to reset. See [docs/user-guide.md](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#super-actions).
 
 Format:
 
@@ -39,7 +41,8 @@ Format:
 - `ai_enabled` (default: true, all platforms) - gates all network answer features: answer card (Wikipedia, DuckDuckGo), currency/weather/crypto converters, and web search suggestions; on macOS also the on-device Apple Intelligence fallback. Set `false` to run fully offline.
 - `backend_log_level`
 - `launch_at_login`
-- `arch_disable_gpu`, `arch_disable_blur` (Linux, default: false) - opt-in workarounds for WebKitGTK ghost rendering on some stacks; see [Troubleshooting](Troubleshooting)
+- `query_retention_seconds` (default: 5) - how long the main query survives while Look is hidden, in seconds. The first open past it starts on the empty home screen. `0` clears on every hide; any negative value keeps the query indefinitely
+- `disable_gpu_compositing`, `disable_blur_effect` (Linux, default: false) - opt-in workarounds for WebKitGTK ghost rendering, reported on Arch, Ubuntu and in VMs; see [Troubleshooting](Troubleshooting). Older configs use `arch_disable_gpu` / `arch_disable_blur`, still read as fallbacks
 
 ## Preferred tools
 
@@ -122,7 +125,7 @@ Fresh config reset behavior:
 
 ### Appearance
 - `ui_tint_red`, `ui_tint_green`, `ui_tint_blue`, `ui_tint_opacity`
-- `ui_blur_material`, `ui_blur_opacity`
+- `ui_blur_material`, `ui_blur_opacity`. On Windows/Linux, `ui_blur_opacity` thins the tint only when there is frost to thin - a background image, or a compositor that grants behind-window blur (KDE, Hyprland 0.56+, Niri). With neither, tint opacity alone decides the window alpha.
 - `ui_font_name`, `ui_font_size`
 - `ui_font_red`, `ui_font_green`, `ui_font_blue`, `ui_font_opacity`
 - `ui_border_thickness`
@@ -143,7 +146,7 @@ Fresh config reset behavior:
 The key is auto-appended to existing config files when you next click **Save Config** in the settings panel, so upgrading from an older Look install won't reset your other settings.
 
 ### Super actions
-- `super_actions_enabled` - `true`/`false`, default `true`. The empty-state strip of quick toggles (Bluetooth, Wi-Fi, theme, keep awake, and so on). `false` hides the strip and disables its letter accelerators.
+- `super_actions_enabled` - `true`/`false`, default `true`. The empty-state strip of quick toggles (Bluetooth, Wi-Fi, theme, keep awake, and so on). `false` hides the strip and disables its letter accelerators. Which tiles it draws, and where, is not a key: it is the drawing in `~/.look/super-actions.toml`.
 
 ### AI & web answers
 - `ai_enabled` - `true`/`false`, default `true`, all platforms. Master switch for the answer card, Google search suggestions, and (macOS) on-device query rewrite. UI label is "Enable AI & web answers". When `false`, none of these run and no queries are sent to the web from them.
