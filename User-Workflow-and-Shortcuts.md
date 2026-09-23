@@ -4,7 +4,7 @@ Canonical, always-current reference: [docs/user-guide.md](https://github.com/kun
 
 ## Workflow in three steps
 
-1. Open with `Cmd+Space` (macOS) or `Alt+Space` (Windows/Linux).
+1. Open with `Cmd+Space` (macOS) or `Alt+Space` (Windows/Linux); rebind it in Settings > Shortcuts or with `launcher_hotkey` (see [Configuration Reference](Configuration-Reference)).
 2. Type to search apps, files, folders, and settings; navigate with arrows or `Tab` / `Shift+Tab`.
 3. Press `Enter` to open.
 
@@ -19,11 +19,25 @@ Type a single `"` to browse every prefix in an interactive menu, then pick one t
 | `d"word` | Folders only |
 | `rc"word` | Recent files/folders, newest first (macOS for now) |
 | `r"pattern` | Regex search (case-insensitive) |
+| `ps"word` | Running processes: `Enter` measures CPU, `Cmd/Ctrl+D` kills, `Cmd/Ctrl+C` copies the PID |
 | `c"word` | Clipboard history search |
+| `ci"word` | Copied images, newest first |
 | `t"word` | Web translate (VI/EN/JA) |
 | `tw"word` | Dictionary lookup panel |
 
 Path-like queries (for example `git/project/readme`) also work and bias path matches.
+
+## Launch modes
+
+`lookapp <mode> [term]` opens Look already in a mode, so a key bound in your desktop or WM becomes "open my clipboard history" rather than just "open Look":
+
+```bash
+lookapp clipboard      # opens with c" in the field
+lookapp calc 2+2       # opens /calc with 2+2 typed
+lookapp files report   # files-only search for "report"
+```
+
+Names are case-insensitive and most carry aliases (`clip`, `cb`, `ci`, `ps`, `tr`). `lookapp --list-modes` prints the full table as your build sees it. Also `--toggle` (what you bind when `launcher_hotkey=none`), `--mode`/`--query`, and `reload-config`, which re-reads the config in the running Look without opening a window. Full table in [docs/user-guide.md](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#launch-modes-command-line).
 
 ## Common actions
 
@@ -31,6 +45,7 @@ Path-like queries (for example `git/project/readme`) also work and bias path mat
 - `Cmd/Ctrl+E` edit the selected file or folder, `Cmd/Ctrl+T` open a terminal there; both act through the tools you named in `~/.look/config` (see [Configuration Reference](Configuration-Reference#preferred-tools))
 - `Cmd/Ctrl+K` action menu for the selected row: every verb it accepts, each with its chord and the declared tool's name
 - `Cmd/Ctrl+C` copy, `Cmd/Ctrl+P` multi-pick toggle, `Cmd/Ctrl+Shift+P` clear picks
+- In `c"` and `ci"`: `Enter` puts the clip back on the clipboard, `Cmd/Ctrl+I` pastes it straight into the app you came from, `Cmd/Ctrl+D` drops it from history
 - `Cmd+D` move to Trash; on the Trash folder, empty it (macOS for now)
 - `Cmd/Ctrl+/` command mode (`calc`, `shell`, `kill`, `sys`, `pomo`), or `:cmd` from the home screen
 - Running-apps switcher: modifier + the badge digit on each icon (`Cmd+1`..`Cmd+9` on macOS, `Alt+1`..`Alt+9` on Linux and Windows)

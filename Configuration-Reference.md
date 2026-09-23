@@ -36,9 +36,11 @@ Format:
 - `lazy_indexing_enabled` (default: true)
 - `skip_dir_names`
 - `clipboard_history_limit` (default: 10, range: 10-100) - number of text clips kept in `c"` history
+- `clipboard_image_limit` (default: 20, range: 5-50) - number of copied images kept in `ci"` history. Each one is a PNG on disk, so it is capped well below the text history
 - `alias_<keyword>` (search aliases for app + System Settings intent expansion)
 - `localized_app_names` (default: false, macOS 15.4+) - index apps and System Settings under their localized names too; slows the first index pass
 - `ai_enabled` (default: true, all platforms) - gates all network answer features: answer card (Wikipedia, DuckDuckGo), currency/weather/crypto converters, and web search suggestions; on macOS also the on-device Apple Intelligence fallback. Set `false` to run fully offline.
+- `launcher_hotkey` (default: `cmd+space` on macOS, `alt+space` on Windows and Linux) - global shortcut that shows and hides Look. Modifiers `cmd`/`win`, `ctrl`, `alt`/`option`, `shift` plus one key: a letter, digit, `space`, `enter`, `tab`, `esc`, `f1`-`f20`, or a symbol key. `none` registers nothing, leaving the key free for your own binding of `lookapp --toggle`. Rebindable in Settings > Shortcuts on macOS and Windows; Linux accepts only `none` and applies it on restart
 - `backend_log_level`
 - `launch_at_login`
 - `query_retention_seconds` (default: 5) - how long the main query survives while Look is hidden, in seconds. The first open past it starts on the empty home screen. `0` clears on every hide; any negative value keeps the query indefinitely
@@ -122,7 +124,7 @@ Fresh config reset behavior:
 
 ### Layout
 - `ui_surface_radius` - one multiplier on the resting corner rounding of every surface at once: the window, the top bar, the super-action tiles, the controls. Range 0 to 2.5, default 1.5; 0 is square. Settings -> Appearance -> Corner Radius
-- `inner_gap` - home-screen gap in px (0-24; fresh configs ship `7`, an absent key means 0). 0 keeps the classic framed panel; above 0 the home screen splits into floating tiles, each with its own theme border. Shared between the macOS and Windows/Linux apps. Ignored (and the slider disabled) on environments that can't composite the floating look.
+- `inner_gap` - home-screen gap, 0-24 in the platform's own unit (points on macOS, pixels on Linux and Windows; both a fresh config and an absent key mean `7`). 0 keeps the classic framed panel; above 0 the home screen splits into floating tiles, each with its own theme border. Shared between the macOS and Windows/Linux apps. Ignored (and the slider disabled) on environments that can't composite the floating look.
 
 ### Appearance
 - `ui_tint_red`, `ui_tint_green`, `ui_tint_blue`, `ui_tint_opacity`
