@@ -120,13 +120,17 @@ Fresh config reset behavior:
 ## UI keys
 
 ### Theme
-- `ui_theme` - theme preset (catppuccin, tokyoNight, rosePine, gruvbox, dracula, kanagawa, kindle, liquid, custom). `liquid` needs macOS 26 and falls back to the classic surface below that. Empty means the `ui_*` keys alone decide the look
+- `ui_theme` - theme preset: `catppuccin`, `gruvbox`, `dracula`, `kanagawa`, `kindle`, `liquid`, `custom`, plus `tokyoNight`/`rosePine` on macOS and `tokyo-night`/`rose-pine` on Linux and Windows. `liquid` needs macOS 26 and falls back to the classic surface below that
+- Unset means the `ui_*` keys decide the look on macOS, and the default preset (`kanagawa`) on Linux and Windows, where the `ui_*` colours are ignored until the key says `custom`
 
 ### Layout
 - `ui_surface_radius` - one multiplier on the resting corner rounding of every surface at once: the window, the top bar, the super-action tiles, the controls. Range 0 to 2.5, default 1.5; 0 is square. Settings -> Appearance -> Corner Radius
 - `inner_gap` - home-screen gap, 0-24 in the platform's own unit (points on macOS, pixels on Linux and Windows; both a fresh config and an absent key mean `7`). 0 keeps the classic framed panel; above 0 the home screen splits into floating tiles, each with its own theme border. Shared between the macOS and Windows/Linux apps. Ignored (and the slider disabled) on environments that can't composite the floating look.
 
 ### Appearance
+
+A fresh config on Linux and Windows has none of these keys; each one left out takes the app's default. Hand-editing a colour needs `ui_theme=custom`, or the preset overwrites it on the next launch.
+
 - `ui_tint_red`, `ui_tint_green`, `ui_tint_blue`, `ui_tint_opacity`
 - `ui_blur_material`, `ui_blur_opacity`. On Windows/Linux, `ui_blur_opacity` thins the tint only when there is frost to thin - a background image, or a compositor that grants behind-window blur (KDE, Hyprland 0.56+, Niri). With neither, tint opacity alone decides the window alpha.
 - `ui_font_name`, `ui_font_size`
@@ -148,8 +152,17 @@ Fresh config reset behavior:
 
 The key is auto-appended to existing config files when you next click **Save Config** in the settings panel, so upgrading from an older Look install won't reset your other settings.
 
+### Window layout
+- `layout` - `split` (default, results beside a preview) or `compact` (Spotlight-width, results list alone). See [docs/user-guide.md → Appearance](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#appearance) for what Compact drops and the chord that flips it for a session
+
 ### Super actions
-- `super_actions_enabled` - `true`/`false`, default `true`. The empty-state strip of quick toggles (Bluetooth, Wi-Fi, theme, keep awake, and so on). `false` hides the strip and disables its letter accelerators. Which tiles it draws, and where, is not a key: it is the drawing in `~/.look/super-actions.toml`.
+- `super_actions_enabled` - `true`/`false`, default `false`. The empty-state strip of quick toggles (Bluetooth, Wi-Fi, theme, keep awake, and so on). `false` hides the strip and disables its letter accelerators. Which tiles it draws, and where, is not a key: it is the drawing in `~/.look/super-actions.toml`.
+
+### Animations
+- `animations_enabled` - `true`/`false`, default `true`, all platforms. The launcher's motion: the arrival, the entrance staggers, the selection glide, the caret glide. `false` shows every change instantly (the caret still blinks and the answer spinner still turns, those report state rather than movement). With it `true`, the OS preference still applies, macOS Reduce Motion and the desktop's reduce-motion setting on Linux, but not on Windows, where that flag tracks the "best performance" visual-effects preset rather than motion sensitivity.
+
+### Rendering
+- `ui_compositor_blur` - `true`/`false`, Linux only. Asks the compositor for blur behind the window, where the ask exists (KDE Plasma, Hyprland 0.56+, niri). Unset means on under KWin, off elsewhere. See [docs/user-guide.md → Appearance](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#appearance)
 
 ### AI & web answers
 - `ai_enabled` - `true`/`false`, default `true`, all platforms. Master switch for the answer card, Google search suggestions, and (macOS) on-device query rewrite. UI label is "Enable AI & web answers". When `false`, none of these run and no queries are sent to the web from them.

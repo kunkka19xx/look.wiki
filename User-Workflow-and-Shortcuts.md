@@ -19,7 +19,7 @@ Type a single `"` to browse every prefix in an interactive menu, then pick one t
 | `d"word` | Folders only |
 | `rc"word` | Recent files/folders, newest first (macOS for now) |
 | `r"pattern` | Regex search (case-insensitive) |
-| `ps"word` | Running processes: `Enter` measures CPU, `Cmd/Ctrl+D` kills, `Cmd/Ctrl+C` copies the PID |
+| `ps"word` | Running processes: `Enter` measures CPU, `Cmd/Ctrl+D` kills, `Cmd/Ctrl+C` copies the PID. Rows show `Port:` for any listening port, and typing a port number finds the process holding it |
 | `c"word` | Clipboard history search |
 | `ci"word` | Copied images, newest first |
 | `t"word` | Web translate (VI/EN/JA) |
@@ -49,6 +49,7 @@ Names are case-insensitive and most carry aliases (`clip`, `cb`, `ci`, `ps`, `tr
 - `Cmd+D` move to Trash; on the Trash folder, empty it (macOS for now)
 - `Cmd/Ctrl+/` command mode (`calc`, `shell`, `kill`, `sys`, `pomo`), or `:cmd` from the home screen
 - Running-apps switcher: modifier + the badge digit on each icon (`Cmd+1`..`Cmd+9` on macOS, `Alt+1`..`Alt+9` on Linux and Windows)
+- `Cmd/Ctrl+Shift+C` flips between the Split and Compact window layouts for the rest of the session, without touching the saved `layout` value
 - Super actions: on the empty home screen, modifier + a tile's highlighted letter (`Cmd` on macOS, `Alt` on Linux and Windows). A letter belongs to its tile, so one you have taken off the strip does nothing
 
 Rows of your own, declared in `~/.look/sources/*.toml`, are indexed and ranked next to apps and files, and can carry their own verbs and drill-downs; a block declaring `applies` puts one of your verbs on the `Cmd/Ctrl+K` menu of rows it did not produce: see [docs/user-sources.md](https://github.com/kunkka19xx/look/blob/main/docs/user-sources.md).
