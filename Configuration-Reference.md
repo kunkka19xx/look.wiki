@@ -44,7 +44,10 @@ Format:
 - `backend_log_level`
 - `launch_at_login`
 - `query_retention_seconds` (default: 5) - how long the main query survives while Look is hidden, in seconds. The first open past it starts on the empty home screen. `0` clears on every hide; any negative value keeps the query indefinitely
-- `disable_gpu_compositing`, `disable_blur_effect` (Linux, default: false) - opt-in workarounds for WebKitGTK ghost rendering, reported on Arch, Ubuntu and in VMs; see [Troubleshooting](Troubleshooting). Older configs use `arch_disable_gpu` / `arch_disable_blur`, still read as fallbacks
+- `hints_enabled` (default: true; macOS and the gpui build on Linux and Windows) - the hint line along the bottom of the launcher, with its Todo tally, and the author link. `false` hides all of them on every screen
+- `search_placeholder` (default: `Type whatever you want`; macOS and the gpui build on Linux and Windows) - the text in the empty search field, shown exactly as written. An empty value shows no placeholder
+- `shortcut_<group>_<action>` (macOS and the gpui build on Linux and Windows) - a rebound in-app chord, same grammar as `launcher_hotkey` plus Shift-only chords on keys that type nothing (`shift+enter`). The name follows the row in Settings > Shortcuts (`shortcut_main_copy`, `shortcut_view_reload_config`); several chords for one action are separated by `|`. Only rebound shortcuts appear in the file, and a chord Look cannot parse is ignored so the shortcut keeps its default
+- `disable_gpu_compositing`, `disable_blur_effect` (Linux, Tauri backup shell only, default: false) - opt-in workarounds for WebKitGTK ghost rendering in `lookapp-tauri`; the shipping `lookapp` draws with gpui and ignores them. Older configs use `arch_disable_gpu` / `arch_disable_blur`, still read as fallbacks
 
 ## Preferred tools
 

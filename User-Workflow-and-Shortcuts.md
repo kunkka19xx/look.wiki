@@ -8,6 +8,8 @@ Canonical, always-current reference: [docs/user-guide.md](https://github.com/kun
 2. Type to search apps, files, folders, and settings; navigate with arrows or `Tab` / `Shift+Tab`.
 3. Press `Enter` to open.
 
+Every modifier chord below is a default. Rebind any of them in Settings > Shortcuts on macOS, Windows and Linux (click the key capsule, press the new chord, Save Config); only what you changed is written, as `shortcut_<group>_<action>` in `~/.look/config` (see [Configuration Reference](Configuration-Reference)). `Enter`, `Tab`, `Escape`, the arrows and the `Y`/`N` confirmations stay fixed.
+
 ## Query prefixes
 
 Type a single `"` to browse every prefix in an interactive menu, then pick one to drop it into the search field.
