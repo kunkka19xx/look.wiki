@@ -7,10 +7,12 @@ Runtime config file:
 - default: `~/.look/config`
 - legacy `~/.look.config` is migrated into `~/.look/` automatically on first run
 - override: `LOOK_CONFIG_PATH=/path/to/config`
-- reload in app: `Cmd+Shift+;` (macOS) / `Ctrl+Shift+;` (Linux, Windows). Also re-reads `~/.look/sources/` and `~/.look/super-actions.toml`
+- reload in app: `Cmd+Shift+;` (macOS) / `Ctrl+Shift+;` (Linux, Windows). Also re-reads `~/.look/sources/`, `~/.look/connectors/` and `~/.look/super-actions.toml`
 - reset in app: `Settings -> Advanced -> Create Fresh Config` (confirmation popup)
 
 Your own rows live next to it, in `~/.look/sources/*.toml` (`LOOK_SOURCES_DIR` repoints the directory). Those are declarations, not config keys: see [docs/user-sources.md](https://github.com/kunkka19xx/look/blob/main/docs/user-sources.md).
+
+Manifests that apps install live in `~/.look/connectors/*.toml` (`LOOK_CONNECTORS_DIR` repoints it), same format, each block namespaced by its file name (`[notes]` in `myapp.toml` is `myapp.notes`). Helper scripts installed from the lookbook catalog go to `~/.look/bin/`. `Settings > Extend` lists every declaration from both directories, turns one off (writes `enabled = false` into the file) or moves one of your own files to the Trash. The app side is documented in [docs/integrating.md](https://github.com/kunkka19xx/look/blob/main/docs/integrating.md).
 
 The Super Actions grid lives next to it too, in `~/.look/super-actions.toml`: which tiles, where, how big, plus tiles of your own. Seeded on first run; delete it to reset. See [docs/user-guide.md](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#super-actions).
 
@@ -47,7 +49,7 @@ Format:
 - `hints_enabled` (default: true; macOS and the gpui build on Linux and Windows) - the hint line along the bottom of the launcher, with its Todo tally, and the author link. `false` hides all of them on every screen
 - `search_placeholder` (default: `Type whatever you want`; macOS and the gpui build on Linux and Windows) - the text in the empty search field, shown exactly as written. An empty value shows no placeholder
 - `shortcut_<group>_<action>` (macOS and the gpui build on Linux and Windows) - a rebound in-app chord, same grammar as `launcher_hotkey` plus Shift-only chords on keys that type nothing (`shift+enter`). The name follows the row in Settings > Shortcuts (`shortcut_main_copy`, `shortcut_view_reload_config`); several chords for one action are separated by `|`. Only rebound shortcuts appear in the file, and a chord Look cannot parse is ignored so the shortcut keeps its default
-- `disable_gpu_compositing`, `disable_blur_effect` (Linux, Tauri backup shell only, default: false) - opt-in workarounds for WebKitGTK ghost rendering in `lookapp-tauri`; the shipping `lookapp` draws with gpui and ignores them. Older configs use `arch_disable_gpu` / `arch_disable_blur`, still read as fallbacks
+- `translate_languages` (default: `vi,en,ja`, all platforms) - target languages for the `t"` panel, comma-separated, shown in this order, at most three (extras are dropped). Unknown or duplicate codes are dropped; an empty or all-invalid list falls back to the default. Supported codes: `ar`, `bn`, `de`, `en`, `es`, `fa`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `nl`, `pl`, `pt`, `pt-br`, `ru`, `sv`, `th`, `tr`, `uk`, `vi`, `zh`, `zh-cn`, `zh-tw`
 
 ## Preferred tools
 
@@ -156,7 +158,7 @@ A fresh config on Linux and Windows has none of these keys; each one left out ta
 The key is auto-appended to existing config files when you next click **Save Config** in the settings panel, so upgrading from an older Look install won't reset your other settings.
 
 ### Window layout
-- `layout` - `split` (default, results beside a preview) or `compact` (Spotlight-width, results list alone). See [docs/user-guide.md → Appearance](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#appearance) for what Compact drops and the chord that flips it for a session
+- `layout` - `split` (default, results beside a preview) or `compact` (Spotlight-width, results list alone). See [docs/user-guide.md → Appearance](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#appearance--themes) for what Compact drops and the chord that flips it for a session
 
 ### Super actions
 - `super_actions_enabled` - `true`/`false`, default `false`. The empty-state strip of quick toggles (Bluetooth, Wi-Fi, theme, keep awake, and so on). `false` hides the strip and disables its letter accelerators. Which tiles it draws, and where, is not a key: it is the drawing in `~/.look/super-actions.toml`.
@@ -165,7 +167,7 @@ The key is auto-appended to existing config files when you next click **Save Con
 - `animations_enabled` - `true`/`false`, default `true`, all platforms. The launcher's motion: the arrival, the entrance staggers, the selection glide, the caret glide. `false` shows every change instantly (the caret still blinks and the answer spinner still turns, those report state rather than movement). With it `true`, the OS preference still applies, macOS Reduce Motion and the desktop's reduce-motion setting on Linux, but not on Windows, where that flag tracks the "best performance" visual-effects preset rather than motion sensitivity.
 
 ### Rendering
-- `ui_compositor_blur` - `true`/`false`, Linux only. Asks the compositor for blur behind the window, where the ask exists (KDE Plasma, Hyprland 0.56+, niri). Unset means on under KWin, off elsewhere. See [docs/user-guide.md → Appearance](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#appearance)
+- `ui_compositor_blur` - `true`/`false`, Linux only. Asks the compositor for blur behind the window, where the ask exists (KDE Plasma, Hyprland 0.56+, niri). Unset means on under KWin, off elsewhere. See [docs/user-guide.md → Appearance](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#appearance--themes)
 
 ### AI & web answers
 - `ai_enabled` - `true`/`false`, default `true`, all platforms. Master switch for the answer card, Google search suggestions, and (macOS) on-device query rewrite. UI label is "Enable AI & web answers". When `false`, none of these run and no queries are sent to the web from them.
@@ -178,4 +180,4 @@ The macOS keys are auto-appended on next **Save Config**, so older installs keep
 
 ## Translation and AI & web answers
 
-`t"` / `tw"` translation uses network requests. `ai_enabled` (default `true`) is the master switch for the answer card, Google search suggestions, and, on macOS, on-device query rewrite; set it to `false` to turn all of them off. The behavior and network details are documented in [docs/user-guide.md](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#ai-answers-and-web-suggestions-macos-linux-windows).
+`t"` / `tw"` translation uses network requests: Google Translate first, then MyMemory when Google throttles your address. MyMemory is capped at about 5,000 characters per day per IP, shared across every language in `translate_languages`, so the fallback is skipped for a text over about 1,600 characters. `ai_enabled` (default `true`) is the master switch for the answer card, Google search suggestions, and, on macOS, on-device query rewrite; set it to `false` to turn all of them off. The behavior and network details are documented in [docs/user-guide.md](https://github.com/kunkka19xx/look/blob/main/docs/user-guide.md#ai-answers-and-web-suggestions-macos-linux-windows).

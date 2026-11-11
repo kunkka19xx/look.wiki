@@ -27,4 +27,5 @@ Welcome to the `look` project wiki.
 - bounded query-time scoring for stable latency (typical search under 1 ms on a 2000-item index),
 - usage-aware ranking feedback loop,
 - customizable themes, keyboard shortcuts, query aliases, preferred tools, and your own source rows via `~/.look/config` and `~/.look/sources/`,
+- apps can push their own rows through connectors (`~/.look/connectors/`), and ready-made sources install from the lookbook catalog in Settings > Extend,
 - no Accessibility, Full Disk Access, or Screen Recording permissions required.
